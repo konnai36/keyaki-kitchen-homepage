@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スタッフ用ページ | けやきが丘地域食堂</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --surface: #fffdf8;
+      --ink: #201f1b;
+      --sub: #5f5b52;
+      --line: #d7d0c2;
+      --green: #516b45;
+      --green-dark: #31442c;
+      --red: #b54835;
+      --shadow: 0 8px 20px rgba(38, 33, 24, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(calc(100% - 32px), 1120px);
+      margin: 0 auto;
+      padding: 34px 0 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-end;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: 1.35rem;
+      line-height: 1.35;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: var(--green-dark);
+      color: #fffdf8;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .meta {
+      color: var(--sub);
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--sub);
+      font-weight: 800;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+    }
+
+    th,
+    td {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th:last-child,
+    td:last-child {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 4.5em;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .bar-label {
+      overflow: hidden;
+      color: var(--sub);
+      font-weight: 800;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      height: 10px;
+      margin-top: 4px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #ebe4d6;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+    }
+
+    .bar-count {
+      text-align: right;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty {
+      color: var(--sub);
+      font-weight: 700;
+    }
+
+    @media (max-width: 820px) {
+      header,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        display: grid;
+        align-items: start;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <h1>スタッフ用ページ</h1>
+        <p class="meta" id="generated-at">読み込み中</p>
+      </div>
+      <a class="home-link" href="/">トップへ戻る</a>
+    </header>
+
+    <section class="stats" aria-label="訪問者サマリー">
+      <article class="card stat">
+        <span>これまでの訪問者</span>
+        <strong id="visitors-all">-</strong>
+      </article>
+      <article class="card stat">
+        <span>今月の訪問者</span>
+        <strong id="visitors-month">-</strong>
+      </article>
+      <article class="card stat">
+        <span>今日の訪問者</span>
+        <strong id="visitors-today">-</strong>
+      </article>
+      <article class="card stat">
+        <span>ページ表示数</span>
+        <strong id="page-views">-</strong>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>日別推移</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>訪問者</th>
+              <th>表示数</th>
+            </tr>
+          </thead>
+          <tbody id="daily-table"></tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>ページ別表示数</h2>
+        <div class="bar-list" id="pages-list"></div>
+      </article>
+
+      <article class="card">
+        <h2>参照元</h2>
+        <div class="bar-list" id="referrers-list"></div>
+      </article>
+
+      <article class="card">
+        <h2>端末種別</h2>
+        <div class="bar-list" id="devices-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const formatter = new Intl.NumberFormat("ja-JP");
+    const setText = (id, value) => {
+      document.getElementById(id).textContent = formatter.format(value || 0);
+    };
+
+    const renderBars = (id, items) => {
+      const element = document.getElementById(id);
+      if (!items.length) {
+        element.innerHTML = '<p class="empty">まだデータがありません。</p>';
+        return;
+      }
+      const max = Math.max(...items.map((item) => item.count), 1);
+      element.innerHTML = items
+        .map((item) => `
+          <div class="bar-row">
+            <div>
+              <div class="bar-label" title="${item.name}">${item.name}</div>
+              <div class="bar-track"><div class="bar-fill" style="width: ${(item.count / max) * 100}%"></div></div>
+            </div>
+            <div class="bar-count">${formatter.format(item.count)}</div>
+          </div>
+        `)
+        .join("");
+    };
+
+    fetch("/api/analytics/summary", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => {
+        setText("visitors-all", data.totals.visitorsAll);
+        setText("visitors-month", data.totals.visitorsMonth);
+        setText("visitors-today", data.totals.visitorsToday);
+        setText("page-views", data.totals.pageViews);
+        document.getElementById("generated-at").textContent =
+          `最終更新 ${new Date(data.generatedAt).toLocaleString("ja-JP")} / ${data.timezone}`;
+
+        const dailyRows = [...data.daily].reverse();
+        document.getElementById("daily-table").innerHTML = dailyRows.length
+          ? dailyRows
+              .map((item) => `
+                <tr>
+                  <td>${item.date}</td>
+                  <td>${formatter.format(item.visitors)}</td>
+                  <td>${formatter.format(item.pageViews)}</td>
+                </tr>
+              `)
+              .join("")
+          : '<tr><td colspan="3" class="empty">まだデータがありません。</td></tr>';
+
+        renderBars("pages-list", data.pages);
+        renderBars("referrers-list", data.referrers);
+        renderBars("devices-list", data.devices);
+      })
+      .catch(() => {
+        document.getElementById("generated-at").textContent = "スタッフ用データを読み込めませんでした。";
+      });
+  </script>
+</body>
+</html>

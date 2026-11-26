@@ -1,0 +1,424 @@
+{
+  "summary": {
+    "latestPosterNumber": 17,
+    "pastCount": 16
+  },
+  "current": {
+    "year": 2026,
+    "round": "第17回",
+    "date": "2026年12月13日",
+    "day": "日",
+    "poster": "けやきが丘地域食堂ポスター.png",
+    "title": "ミートボール（デミグラスソース）・コーンスープ・マカロニサラダ・ピラフ",
+    "posterNumber": 17,
+    "thumb": "assets/kitchen_archive_017_thumb.jpg",
+    "image": "assets/kitchen_archive_017_full.jpg"
+  },
+  "pastPosters": [
+    {
+      "year": 2025,
+      "round": "第1回",
+      "date": "2025年7月28日",
+      "day": "日",
+      "poster": "001.png",
+      "title": "国産牛すじたっぷりカレー",
+      "posterNumber": 1,
+      "thumb": "assets/kitchen_archive_001_thumb.jpg",
+      "image": "assets/kitchen_archive_001_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第2回",
+      "date": "2025年9月21日",
+      "day": "日",
+      "poster": "002.png",
+      "title": "国産牛すじたっぷりカレー",
+      "posterNumber": 2,
+      "thumb": "assets/kitchen_archive_002_thumb.jpg",
+      "image": "assets/kitchen_archive_002_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第3回",
+      "date": "2025年10月19日",
+      "day": "日",
+      "poster": "003.png",
+      "title": "ごはん・豚汁・卵焼き・手作りソフトふりかけ",
+      "posterNumber": 3,
+      "thumb": "assets/kitchen_archive_003_thumb.jpg",
+      "image": "assets/kitchen_archive_003_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第4回",
+      "date": "2025年11月16日",
+      "day": "日",
+      "poster": "004.png",
+      "title": "クリームシチューときんぴらごぼう",
+      "posterNumber": 4,
+      "thumb": "assets/kitchen_archive_004_thumb.jpg",
+      "image": "assets/kitchen_archive_004_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第5回",
+      "date": "2025年12月21日",
+      "day": "日",
+      "poster": "005.png",
+      "title": "牛すじゴロゴロビーフシチュー",
+      "posterNumber": 5,
+      "thumb": "assets/kitchen_archive_005_thumb.jpg",
+      "image": "assets/kitchen_archive_005_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第6回",
+      "date": "2026年1月18日",
+      "day": "日",
+      "poster": "006.png",
+      "title": "おでんと茶飯",
+      "posterNumber": 6,
+      "thumb": "assets/kitchen_archive_006_thumb.jpg",
+      "image": "assets/kitchen_archive_006_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第7回",
+      "date": "2026年2月15日",
+      "day": "日",
+      "poster": "007.png",
+      "title": "チキンにこみカレー",
+      "posterNumber": 7,
+      "thumb": "assets/kitchen_archive_007_thumb.jpg",
+      "image": "assets/kitchen_archive_007_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第8回",
+      "date": "2026年3月15日",
+      "day": "日",
+      "poster": "008.png",
+      "title": "春のちらし寿司とお吸い物など",
+      "posterNumber": 8,
+      "thumb": "assets/kitchen_archive_008_thumb.jpg",
+      "image": "assets/kitchen_archive_008_full.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第9回",
+      "date": "2026年4月19日",
+      "day": "日",
+      "poster": "009.png",
+      "title": "旬のたけのこご飯",
+      "posterNumber": 9,
+      "thumb": "assets/kitchen_archive_009_thumb.jpg",
+      "image": "assets/kitchen_archive_009_full.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第10回",
+      "date": "2026年5月17日",
+      "day": "日",
+      "poster": "010.png",
+      "title": "無水チキンカレー",
+      "posterNumber": 10,
+      "thumb": "assets/kitchen_archive_010_thumb.jpg",
+      "image": "assets/kitchen_archive_010_full.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第11回",
+      "date": "2026年6月21日",
+      "day": "日",
+      "poster": "011.png",
+      "title": "六色丼と中華スープ",
+      "posterNumber": 11,
+      "thumb": "assets/kitchen_archive_011_thumb.jpg",
+      "image": "assets/kitchen_archive_011_full.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第12回",
+      "date": "2026年7月19日",
+      "day": "日",
+      "poster": "012.png",
+      "title": "夏野菜たっぷりカレー",
+      "posterNumber": 12,
+      "thumb": "assets/kitchen_archive_012_thumb.jpg",
+      "image": "assets/kitchen_archive_012_full.jpg",
+      "displayThumb": "assets/kitchen_archive_012_display.jpg"
+    }
+  ],
+  "posters": [
+    {
+      "year": 2025,
+      "round": "第1回",
+      "date": "2025年7月28日",
+      "day": "日",
+      "poster": "001.png",
+      "title": "国産牛すじたっぷりカレー",
+      "posterNumber": 1,
+      "thumb": "assets/kitchen_archive_001_thumb.jpg",
+      "image": "assets/kitchen_archive_001_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第2回",
+      "date": "2025年9月21日",
+      "day": "日",
+      "poster": "002.png",
+      "title": "国産牛すじたっぷりカレー",
+      "posterNumber": 2,
+      "thumb": "assets/kitchen_archive_002_thumb.jpg",
+      "image": "assets/kitchen_archive_002_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第3回",
+      "date": "2025年10月19日",
+      "day": "日",
+      "poster": "003.png",
+      "title": "ごはん・豚汁・卵焼き・手作りソフトふりかけ",
+      "posterNumber": 3,
+      "thumb": "assets/kitchen_archive_003_thumb.jpg",
+      "image": "assets/kitchen_archive_003_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第4回",
+      "date": "2025年11月16日",
+      "day": "日",
+      "poster": "004.png",
+      "title": "クリームシチューときんぴらごぼう",
+      "posterNumber": 4,
+      "thumb": "assets/kitchen_archive_004_thumb.jpg",
+      "image": "assets/kitchen_archive_004_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第5回",
+      "date": "2025年12月21日",
+      "day": "日",
+      "poster": "005.png",
+      "title": "牛すじゴロゴロビーフシチュー",
+      "posterNumber": 5,
+      "thumb": "assets/kitchen_archive_005_thumb.jpg",
+      "image": "assets/kitchen_archive_005_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第6回",
+      "date": "2026年1月18日",
+      "day": "日",
+      "poster": "006.png",
+      "title": "おでんと茶飯",
+      "posterNumber": 6,
+      "thumb": "assets/kitchen_archive_006_thumb.jpg",
+      "image": "assets/kitchen_archive_006_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第7回",
+      "date": "2026年2月15日",
+      "day": "日",
+      "poster": "007.png",
+      "title": "チキンにこみカレー",
+      "posterNumber": 7,
+      "thumb": "assets/kitchen_archive_007_thumb.jpg",
+      "image": "assets/kitchen_archive_007_full.jpg"
+    },
+    {
+      "year": 2025,
+      "round": "第8回",
+      "date": "2026年3月15日",
+      "day": "日",
+      "poster": "008.png",
+      "title": "春のちらし寿司とお吸い物など",
+      "posterNumber": 8,
+      "thumb": "assets/kitchen_archive_008_thumb.jpg",
+      "image": "assets/kitchen_archive_008_full.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第9回",
+      "date": "2026年4月19日",
+      "day": "日",
+      "poster": "009.png",
+      "title": "旬のたけのこご飯",
+      "posterNumber": 9,
+      "thumb": "assets/kitchen_archive_009_thumb.jpg",
+      "image": "assets/kitchen_archive_009_full.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第10回",
+      "date": "2026年5月17日",
+      "day": "日",
+      "poster": "010.png",
+      "title": "無水チキンカレー",
+      "posterNumber": 10,
+      "thumb": "assets/kitchen_archive_010_thumb.jpg",
+      "image": "assets/kitchen_archive_010_full.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第11回",
+      "date": "2026年6月21日",
+      "day": "日",
+      "poster": "011.png",
+      "title": "六色丼と中華スープ",
+      "posterNumber": 11,
+      "thumb": "assets/kitchen_archive_011_thumb.jpg",
+      "image": "assets/kitchen_archive_011_full.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第12回",
+      "date": "2026年7月19日",
+      "day": "日",
+      "poster": "012.png",
+      "title": "夏野菜たっぷりカレー",
+      "posterNumber": 12,
+      "thumb": "assets/kitchen_archive_012_thumb.jpg",
+      "image": "assets/kitchen_archive_012_full.jpg",
+      "displayThumb": "assets/kitchen_archive_012_display.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第14回",
+      "date": "2026年9月19日・20日",
+      "day": "土・日",
+      "poster": "14.jpg",
+      "title": "朝定食・野菜たっぷりキーマカレー",
+      "posterNumber": 14,
+      "thumb": "assets/kitchen_archive_014_thumb.jpg",
+      "image": "assets/kitchen_archive_014_full.jpg",
+      "displayThumb": "assets/kitchen_archive_014_display.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第15回",
+      "date": "2026年10月17日・18日",
+      "day": "土・日",
+      "poster": "10.jpg",
+      "title": "朝定食・飲茶ごはん",
+      "posterNumber": 15,
+      "thumb": "assets/kitchen_archive_015_thumb.jpg",
+      "image": "assets/kitchen_archive_015_full.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第16回",
+      "date": "2026年11月15日",
+      "day": "日",
+      "poster": "11.jpg",
+      "title": "無水チキンにこみカレー",
+      "posterNumber": 16,
+      "thumb": "assets/kitchen_archive_016_thumb.jpg",
+      "image": "assets/kitchen_archive_016_full.jpg"
+    },
+    {
+      "year": 2026,
+      "round": "第17回",
+      "date": "2026年12月13日",
+      "day": "日",
+      "poster": "けやきが丘地域食堂ポスター.png",
+      "title": "ミートボール（デミグラスソース）・コーンスープ・マカロニサラダ・ピラフ",
+      "posterNumber": 17,
+      "thumb": "assets/kitchen_archive_017_thumb.jpg",
+      "image": "assets/kitchen_archive_017_full.jpg"
+    }
+  ],
+  "plans": [
+    {
+      "year": 2026,
+      "round": "第13回",
+      "date": "2026年8月16日",
+      "day": "日",
+      "poster": "013.png",
+      "title": "",
+      "posterNumber": 13
+    },
+    {
+      "year": 2026,
+      "round": "第15回",
+      "date": "2026年10月18日",
+      "day": "日",
+      "poster": "015.png",
+      "title": "",
+      "posterNumber": 15
+    },
+    {
+      "year": 2026,
+      "round": "第16回",
+      "date": "2026年11月15日",
+      "day": "日",
+      "poster": "016.png",
+      "title": "",
+      "posterNumber": 16
+    },
+    {
+      "year": 2026,
+      "round": "第18回",
+      "date": "2027年1月17日",
+      "day": "日",
+      "poster": "018.png",
+      "title": "",
+      "posterNumber": 18
+    },
+    {
+      "year": 2026,
+      "round": "第19回",
+      "date": "2027年2月21日",
+      "day": "日",
+      "poster": "019.png",
+      "title": "",
+      "posterNumber": 19
+    },
+    {
+      "year": 2026,
+      "round": "第20回",
+      "date": "2027年3月21日",
+      "day": "日",
+      "poster": "020.png",
+      "title": "",
+      "posterNumber": 20
+    },
+    {
+      "year": 2027,
+      "round": "第21回",
+      "date": "2027年4月18日",
+      "day": "日",
+      "poster": "021.png",
+      "title": "",
+      "posterNumber": 21
+    },
+    {
+      "year": 2027,
+      "round": "第22回",
+      "date": "2027年5月16日",
+      "day": "日",
+      "poster": "022.png",
+      "title": "",
+      "posterNumber": 22
+    },
+    {
+      "year": 2027,
+      "round": "第23回",
+      "date": "2027年6月20日",
+      "day": "日",
+      "poster": "023.png",
+      "title": "",
+      "posterNumber": 23
+    },
+    {
+      "year": 2027,
+      "round": "第24回",
+      "date": "2027年7月18日",
+      "day": "日",
+      "poster": "024.png",
+      "title": "",
+      "posterNumber": 24
+    }
+  ]
+}

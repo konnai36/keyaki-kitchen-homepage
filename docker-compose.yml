@@ -1,0 +1,13 @@
+services:
+  keyakigaoka-shokudo:
+    image: keyaki-kitchen-homepage:production
+    build:
+      context: .
+    container_name: keyakigaoka-shokudo
+    env_file:
+      - .env.production
+    ports:
+      - "8094:80"
+    volumes:
+      - ./analytics-data:/app/data
+    restart: unless-stopped

@@ -1,0 +1,15 @@
+services:
+  keyakigaoka-shokudo-dev:
+    image: keyaki-kitchen-homepage:development
+    build:
+      context: .
+    container_name: keyakigaoka-shokudo-dev
+    environment:
+      STAFF_PASSWORD: development-only
+    ports:
+      - "127.0.0.1:18094:80"
+    volumes:
+      - ./html:/app/html:ro
+      - ./server.js:/app/server.js:ro
+      - ./analytics-data-dev:/app/data
+    restart: "no"

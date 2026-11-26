@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Runtime data (never commit visitor/access data)
+analytics-data/
+analytics-data-dev/
+/data/
+access_raw_*.log
+*.log
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+
+# Local backups and temporary files
+*.bak
+*.tmp
+*.swp
+.DS_Store
+CODEX_RESUME
+
+# Large source materials kept only on the server
+/1.pptx
+/2.png
+/3.png
+/10.jpg
+/11.jpg
+/14.jpg
+/html/assets/poster_original/
+/html/design/
+
+# Test/report output
+coverage/
+lighthouse-*.html
+lighthouse-*.json
