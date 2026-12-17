@@ -10,6 +10,10 @@ function build(mode,extra={}){
 }
 test('static preview and production outputs',()=>{
   let html=build('preview');
+  const data=JSON.parse(fs.readFileSync(path.join(root,'html/data/site.json'),'utf8'));
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const expected=[data.nextEvent,...(data.upcomingEvents||[])].filter(e=>e.status==='scheduled'&&e.date>=today).map(e=>e.date).sort();
+  assert.deepEqual([...html.matchAll(/data-event-date="([^"]+)"/g)].map(m=>m[1]),expected);
   assert.match(html,/プレビュー・確認用（未公開）/);
   assert.ok(!html.includes('href="/staff/"'));
   assert.ok(!html.includes('G-ZW6GPBE9HQ')&&!html.includes('/api/analytics/track'));

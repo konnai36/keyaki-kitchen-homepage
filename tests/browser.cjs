@@ -5,7 +5,7 @@ const fs=require('node:fs');
  const browser=await chromium.launch();
  try{
   fs.mkdirSync('test-results',{recursive:true});
-  for(const [name,settings] of [['desktop',{viewport:{width:1440,height:1000}}],['mobile',devices['iPhone 13']]]){
+  for(const [name,settings] of [['desktop',{viewport:{width:1440,height:1000}}],['mobile',devices['iPhone 13']],['android',{viewport:{width:360,height:800},deviceScaleFactor:2,isMobile:true,hasTouch:true}],['small',{viewport:{width:320,height:700},isMobile:true,hasTouch:true}],['tablet',{viewport:{width:768,height:1024},hasTouch:true}]]){
    const context=await browser.newContext(settings);
    await context.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:18743'?route.continue():route.abort());
    const page=await context.newPage();const errors=[];const failures=[];
@@ -21,9 +21,22 @@ const fs=require('node:fs');
    await page.locator('.poster-close').click();
    assert.ok(await page.locator('[data-preview-disabled]').count()>0);
    assert.equal(await page.locator('a.staff').count(),0);
-   if(name==='mobile'){const toggle=page.locator('.nav-toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');await toggle.click()}
+   if(name!=='desktop'){const toggle=page.locator('.nav-toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');await toggle.click()}
    await page.screenshot({path:'test-results/'+name+'.png',fullPage:true,animations:'disabled'});
-   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'horizontal overflow '+name);
+   const layout=await page.evaluate(()=>{
+     const width=screen.width; const viewport=document.documentElement.clientWidth;
+     const boxes=[...document.querySelectorAll('.shell,.event-card,.event-body,.hero-grid,.hero-copy,.hero-visual,.news-card')].map(e=>({name:e.className,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right}));
+     return {width,viewport,scroll:document.documentElement.scrollWidth,inner:window.innerWidth,overflow:boxes.filter(b=>b.left < -2 || b.right > viewport+2)};
+   });
+   const expected=settings.viewport.width;
+   assert.ok(layout.viewport<=expected+2 && layout.inner<=expected+2 && layout.scroll<=expected+2 && !layout.overflow.length, name+' viewport overflow '+JSON.stringify(layout));
+   for(const card of await page.locator('.event-card').all()){
+     const kind=await card.getAttribute('data-event-type');
+     assert.ok(['breakfast','dinner'].includes(kind));
+     const color=await card.evaluate(e=>getComputedStyle(e).borderLeftColor);
+     assert.equal(color,kind==='breakfast'?'rgb(161, 40, 97)':'rgb(23, 86, 154)');
+     if(expected<=640)assert.ok((await card.boundingBox()).height<=230,'event card too tall '+name);
+   }
    assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);
    await context.close();
   }
