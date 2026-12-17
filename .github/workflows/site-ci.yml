@@ -90,7 +90,6 @@ jobs:
         env:
           SITE_MODE: production
           RESERVATION_URL: ${{ vars.RESERVATION_URL }}
-          STAFF_URL: ${{ vars.STAFF_URL }}
         run: node scripts/build-static.cjs
       - name: Upload production
         env:
