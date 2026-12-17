@@ -292,9 +292,10 @@ const renderEvent = (event, mapUrl) => {
   meta.push(["予約", reservationLabels[event.reservationStatus] || "最新案内をご確認ください"]);
   const reservationButton = event.reservationStatus !== "none" && event.reservationUrl
     ? `<a class="button" href="${escapeHtml(event.reservationUrl)}">予約ページへ</a>` : "";
-  return `<article class="event-card" data-event-date="${escapeHtml(event.date)}">
+  const kind = event.type === "breakfast" ? "breakfast" : "dinner";
+  return `<article class="event-card event-${kind}" data-event-type="${kind}" data-event-date="${escapeHtml(event.date)}">
     <div class="event-date"><span class="month">${escapeHtml(parts.month)}</span><span class="day">${escapeHtml(parts.day)}</span><span class="weekday">${escapeHtml(parts.weekday)}</span></div>
-    <div class="event-body"><div class="event-top"><div><span class="tag">次回開催</span><h3 class="event-title">${escapeHtml(event.title)}</h3></div><span class="countdown">${escapeHtml(eventCountdown(event.date))}</span></div>
+    <div class="event-body"><div class="event-top"><div><span class="tag">${kind === "breakfast" ? "朝ごはん" : "夜ごはん"}</span><h3 class="event-title">${escapeHtml(event.title)}</h3></div><span class="countdown">${escapeHtml(eventCountdown(event.date))}</span></div>
     <dl class="event-meta">${meta.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
     ${event.reservationMessage ? `<p class="event-note"><strong>${escapeHtml(event.reservationMessage)}</strong></p>` : ""}${event.note ? `<p class="event-note">${escapeHtml(event.note)}</p>` : ""}<div class="event-actions">${reservationButton}<a class="button secondary" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">地図を見る</a></div></div>
   </article>`;
@@ -322,7 +323,7 @@ const renderNews = (items = []) => {
 
 const renderProgram = (item, index) => {
   const isPending = item.status === "paused" || item.status === "planning";
-  const className = `program-card${index ? " evening" : ""}${isPending ? " is-paused" : ""}`;
+  const className = `program-card ${item.name === "朝ごはん" ? "event-breakfast" : "event-dinner"}${isPending ? " is-paused" : ""}`;
   if (isPending) {
     return `<article class="${className}"><span class="tag">${escapeHtml(item.name)}</span><h3>${escapeHtml(item.currentNotice || "今月はお休みです")}</h3><p>${escapeHtml(item.note)}</p></article>`;
   }
