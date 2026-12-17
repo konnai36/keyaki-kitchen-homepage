@@ -1,17 +1,17 @@
 /*
  * Local style guide based on Digital Agency Design System (DADS) v2.
- * A restrained sage/ivory palette, with dusty rose for breakfast and slate blue for dinner.
+ * A restrained ivory and blue-grey palette, with dusty rose for breakfast and slate blue for dinner.
  */
 :root {
-  --dads-primary: #405b49;
-  --dads-primary-hover: #304735;
-  --dads-primary-pale: #eef2eb;
+  --dads-primary: #526578;
+  --dads-primary-hover: #3f5061;
+  --dads-primary-pale: #f0f3f6;
   --dads-link: #345b70;
   --dads-link-visited: #70556f;
-  --dads-text: #29332e;
-  --dads-text-subtle: #56615b;
-  --dads-border: #9aa49c;
-  --dads-border-light: #dce2da;
+  --dads-text: #2d3238;
+  --dads-text-subtle: #606770;
+  --dads-border: #a1a7ad;
+  --dads-border-light: #dce1e6;
   --dads-surface: #ffffff;
   --dads-surface-alt: #f5f5f0;
   --dads-focus: #ffd43d;
@@ -22,8 +22,8 @@
   --orange: var(--dads-primary);
   --orange-dark: var(--dads-primary-hover);
   --yellow: #eee5d7;
-  --green: #405b49;
-  --green-pale: #edf2ec;
+  --green: #526578;
+  --green-pale: #f0f3f6;
   --peach: var(--dads-primary-pale);
   --line: var(--dads-border-light);
   --shadow: none;
@@ -35,11 +35,11 @@ html { scroll-padding-top: 88px; }
 body {
   background: var(--dads-surface);
   color: var(--dads-text);
-  font-family: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Yu Gothic", sans-serif;
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif;
   font-size: 17px;
   line-height: 1.75;
 }
-h1, h2, h3 { font-family: inherit; letter-spacing: 0; }
+h1, h2, h3 { font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; letter-spacing: 0; }
 h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.4; }
 h3 { line-height: 1.5; }
 a:not(.button):not(.brand):not(.nav-cta) { color: var(--dads-link); text-decoration: underline; text-underline-offset: .18em; }
@@ -56,8 +56,8 @@ a:not(.button):not(.brand):not(.nav-cta):visited { color: var(--dads-link-visite
   backdrop-filter: none;
 }
 .header-inner { min-height: 80px; height: auto; }
-.brand { color: var(--dads-text); font-family: inherit; font-size: 1.25rem; }
-.brand small { color: var(--dads-text-subtle); font-family: inherit; font-size: .875rem; letter-spacing: .02em; }
+.brand { color: var(--dads-text); font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; font-size: 1.25rem; }
+.brand small { color: var(--dads-text-subtle); font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; font-size: .875rem; letter-spacing: .02em; }
 .nav { gap: 8px; font-size: 1rem; }
 .nav a { padding: 12px 10px; border-radius: 4px; text-decoration: underline; text-underline-offset: .2em; }
 .nav .nav-cta { padding: 10px 18px; border-radius: 8px; background: var(--dads-primary); }
@@ -76,7 +76,7 @@ a:not(.button):not(.brand):not(.nav-cta):visited { color: var(--dads-link-visite
 .hero-lead { font-size: 1.25rem; line-height: 1.7; }
 .hero-sub { color: var(--dads-text-subtle); }
 .hero-visual img { border: 0; border-radius: 8px; box-shadow: none; }
-.hero-label { right: 16px; bottom: -18px; padding: 10px 16px; border: 2px solid var(--dads-primary); border-radius: 8px; background: #fff; color: var(--dads-primary); font-family: inherit; transform: none; box-shadow: none; }
+.hero-label { right: 16px; bottom: -18px; padding: 10px 16px; border: 2px solid var(--dads-primary); border-radius: 8px; background: #fff; color: var(--dads-primary); font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; transform: none; box-shadow: none; }
 
 .quick { background: var(--dads-surface-alt); color: var(--dads-text); border-block: 1px solid var(--dads-border-light); }
 .quick-grid { min-height: 104px; }
@@ -124,7 +124,7 @@ a:not(.button):not(.brand):not(.nav-cta):visited { color: var(--dads-link-visite
 }
 .event-card { border-top: 6px solid var(--dads-primary); }
 .event-date { background: var(--dads-primary-pale); color: var(--dads-text); }
-.event-date .day, .intro-copy .big, .stat strong { font-family: inherit; }
+.event-date .day, .intro-copy .big, .stat strong { font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; }
 .countdown, .tag { border-radius: 4px; background: var(--dads-primary-pale); color: var(--dads-primary); }
 .place-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 8px; background: var(--dads-primary-pale); }
 .place-icon img { width: 32px; height: 32px; }
@@ -150,7 +150,7 @@ a:not(.button):not(.brand):not(.nav-cta):visited { color: var(--dads-link-visite
 .faq-list summary::after { color: var(--dads-primary); }
 .overview-list dt { color: var(--dads-text); }
 .contact-card { background: var(--dads-primary-pale); }
-footer { background: #29332e; }
+footer { background: #2d3238; }
 .mobile-action { border-radius: 8px; box-shadow: none; }
 
 @media (max-width: 900px) {
@@ -286,7 +286,7 @@ footer { background: #29332e; }
 .event-card[data-reservation-open="false"] .event-policy { color:var(--dads-text-subtle); background:#f4f4f4; border-radius:4px; padding:4px 6px; }
 
 /* Editorial finish: calm, community-led, no gradients or decorative badges. */
-:root { --dads-warm:#faf9f5; --dads-ink:#29332e; }
+:root { --dads-warm:#faf9f5; --dads-ink:#2d3238; }
 body { background:#fff; }
 .site-header { background:#fff; }
 .brand { color:var(--dads-primary); }
@@ -329,7 +329,7 @@ body { background:#fff; }
 .stat { background:var(--dads-warm); border:1px solid var(--dads-border-light); }
 .contact-card,.join { background:var(--dads-warm); }
 .mobile-action { background:var(--dads-primary); }
-footer { background:#304438; }
+footer { background:#e9edf1; }
 @media(max-width:640px) {
   .hero { padding:16px 0 22px; }
   .hero-grid { gap:12px; }
@@ -342,3 +342,11 @@ footer { background:#304438; }
   .event-title img { width:15px; height:15px; }
   .event-title { gap:4px; }
 }
+
+/* Consistent Japanese Gothic typography, including dates, headings and controls. */
+:root { --site-font: "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; }
+html, body { font-family:var(--site-font); }
+body *, button, input, select, textarea { font-family:inherit; }
+h1,h2,h3,h4,.brand,.brand small,.event-date .day,.stat strong,.hero-label,.intro-copy .big { font-family:var(--site-font); }
+footer { background:#e9edf1; color:#2d3238; border-top:1px solid #dce1e6; }
+footer a, footer .footer-inner a { color:#3e5f7c; }
