@@ -1,0 +1,34 @@
+name: Keyaki site CI
+on:
+  push:
+    branches: [preview, main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check server.js && bash -n ops/site-deploy.sh
+      - run: node --test tests/site.test.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser checks and screenshots
+        run: |
+          PORT=18743 PREVIEW_MODE=1 STAFF_PASSWORD=ci-only ANALYTICS_DATA_DIR="$RUNNER_TEMP/keyaki-ci" node server.js &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:18743/ >/dev/null && break; sleep 1; done
+          node tests/browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-screenshots
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
