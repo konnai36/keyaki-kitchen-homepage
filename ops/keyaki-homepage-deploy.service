@@ -1,0 +1,11 @@
+[Unit]
+Description=Keyaki homepage CI-gated preview and approved production promotion
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/keyaki-homepage-deploy
+TimeoutStartSec=20min
+UMask=0077
