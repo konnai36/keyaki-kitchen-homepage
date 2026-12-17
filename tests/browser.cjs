@@ -14,6 +14,7 @@ const fs=require('node:fs');
    await page.goto('http://127.0.0.1:18743/',{waitUntil:'networkidle'});
    await page.locator('h1').waitFor();
    assert.match(await page.title(),/けやきが丘地域食堂/);
+   assert.equal(await page.locator('#top h1').textContent(),'横浜市都筑区にある、みんなの手づくりの小さな食堂です。');
    assert.equal(await page.locator('#top .top-photo img').count(),1);
    const topPhoto=page.locator('#top .top-photo img');
    await topPhoto.evaluate(img=>img.decode());
