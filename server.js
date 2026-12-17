@@ -292,7 +292,7 @@ const renderEvent = (event, mapUrl) => {
   meta.push(["予約", reservationLabels[event.reservationStatus] || "最新案内をご確認ください"]);
   const reservationButton = event.reservationStatus !== "none" && event.reservationUrl
     ? `<a class="button" href="${escapeHtml(event.reservationUrl)}">予約ページへ</a>` : "";
-  return `<article class="event-card">
+  return `<article class="event-card" data-event-date="${escapeHtml(event.date)}">
     <div class="event-date"><span class="month">${escapeHtml(parts.month)}</span><span class="day">${escapeHtml(parts.day)}</span><span class="weekday">${escapeHtml(parts.weekday)}</span></div>
     <div class="event-body"><div class="event-top"><div><span class="tag">次回開催</span><h3 class="event-title">${escapeHtml(event.title)}</h3></div><span class="countdown">${escapeHtml(eventCountdown(event.date))}</span></div>
     <dl class="event-meta">${meta.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
@@ -319,7 +319,7 @@ const renderProgram = (item, index) => {
   return `<article class="${className}">${item.currentNotice ? `<p class="program-notice"><strong>${escapeHtml(item.currentNotice)}</strong></p>` : ""}<span class="tag">${escapeHtml(item.name)}</span><h3>${escapeHtml(item.schedule)}</h3><p class="price">大人 ${escapeHtml(item.adultPrice)} ／ 子ども（${escapeHtml(item.childAge)}）${escapeHtml(item.childPrice)}</p><p><strong>${escapeHtml(item.reservationStatus === "required" ? "予約必須" : item.reservationStatus === "recommended" ? "予約推奨" : "予約不要")}</strong><br>${escapeHtml(item.reservationMessage)}</p><p>会場：${escapeHtml(item.venue)}</p><p>${escapeHtml(item.note)}</p>${item.reservationStatus !== "none" && item.reservationUrl ? `<a class="button secondary" href="${escapeHtml(item.reservationUrl)}">${escapeHtml(item.name)}を予約する</a>` : ""}</article>`;
 };
 
-const renderHome = () => {
+const renderHome = ({strict = false} = {}) => {
   const template = fs.readFileSync(path.join(publicDir, "index.html"), "utf8");
   try {
     const data = JSON.parse(fs.readFileSync(path.join(publicDir, "data", "site.json"), "utf8"));
@@ -336,6 +336,7 @@ const renderHome = () => {
       .replace(/<!-- SUPPORT_FAQ_START -->[\s\S]*?<!-- SUPPORT_FAQ_END -->/, `<!-- SUPPORT_FAQ_START -->${renderFaq(data.faq?.support)}<!-- SUPPORT_FAQ_END -->`)
       .replace(/<!-- STATS_START -->[\s\S]*?<!-- STATS_END -->/, `<!-- STATS_START -->${stats}<!-- STATS_END -->`);
   } catch (error) {
+    if (strict) throw error;
     console.error("site content could not be rendered", error);
     return template;
   }
