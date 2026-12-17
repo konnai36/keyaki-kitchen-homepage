@@ -4,6 +4,15 @@
   },
   "news": [
     {
+      "date": "2026年12月17日",
+      "category": "開催のお知らせ",
+      "title": "12月26日（土）は朝ラー！",
+      "body": "12月26日（土）の朝ごはんは「朝ラー」に決定しました。次回の第18回地域食堂は2027年1月24日（日）に開催予定です。詳細は次回の開催案内をご覧ください。",
+      "linkUrl": "#next",
+      "linkLabel": "開催案内を見る",
+      "important": true
+    },
+    {
       "date": "2026年11月24日",
       "category": "予約受付",
       "title": "今年の冬の王将餃子予約を開始しました",
@@ -49,7 +58,7 @@
     },
     "breakfast": {
       "name": "朝ごはん",
-      "status": "planning",
+      "status": "scheduled",
       "schedule": "毎月第3土曜日予定",
       "adultPrice": "200円",
       "childPrice": "無料",
@@ -58,27 +67,39 @@
       "reservationStatus": "required",
       "reservationUrl": "/reserve/",
       "reservationMessage": "朝ごはんは予約制です。事前にご予約ください。",
-      "currentNotice": "12月の朝ごはんは現在計画中です。",
+      "currentNotice": "12月26日（土） 朝ラー開催決定！",
       "note": "開催の有無・時間・メニューは、毎月の最新案内をご確認ください。"
     }
   },
   "nextEvent": {
-    "type": "dinner",
+    "type": "breakfast",
     "status": "scheduled",
-    "date": "2026-12-13",
-    "title": "12月のけやきが丘地域食堂",
-    "time": "17:00〜20:00",
-    "menu": "ミートボール（デミグラスソース）・コーンスープ・マカロニサラダ・ピラフ",
+    "date": "2026-12-26",
+    "title": "朝ごはん「朝ラー」",
+    "time": "詳細は後日ご案内",
+    "menu": "朝ラー（朝ラーメン）",
     "capacity": null,
     "reservationUrl": "/reserve/",
-    "reservationMessage": "事前にご予約いただくと確実にお食事いただけます。",
-    "note": "予約なしで当日参加もできますが、数量限定のため売り切れとなる場合があります。開催直前は、お電話（080-7296-2929）でご確認ください。"
+    "reservationMessage": "予約受付状況は予約ページでご確認ください。",
+    "note": "開催時間などの詳細は、決まり次第お知らせします。"
   },
   "stats": [
-    { "label": "活動開始", "value": "2025年7月" },
-    { "label": "開催回数", "value": "累計16回" },
-    { "label": "開催予定", "value": "毎月" },
-    { "label": "参加対象", "value": "地域のみなさん" }
+    {
+      "label": "活動開始",
+      "value": "2025年7月"
+    },
+    {
+      "label": "開催回数",
+      "value": "累計17回"
+    },
+    {
+      "label": "開催予定",
+      "value": "毎月"
+    },
+    {
+      "label": "参加対象",
+      "value": "地域のみなさん"
+    }
   ],
   "faq": {
     "participants": [
@@ -148,5 +169,19 @@
     "instagramUrl": "https://www.instagram.com/keyaki.community.kitchen/",
     "lineUrl": "https://lin.ee/tHW65GE",
     "mapUrl": "https://maps.app.goo.gl/36VaLUTwikJ3qqoW7"
-  }
+  },
+  "upcomingEvents": [
+    {
+      "type": "dinner",
+      "status": "scheduled",
+      "date": "2027-01-24",
+      "title": "第18回 けやきが丘地域食堂",
+      "time": "17:00〜20:00（予定）",
+      "menu": "豚丼・汁物（副菜は検討中）",
+      "capacity": null,
+      "reservationUrl": "/reserve/",
+      "reservationMessage": "予約受付状況は予約ページでご確認ください。",
+      "note": "メニューの詳細などは決まり次第お知らせします。"
+    }
+  ]
 }

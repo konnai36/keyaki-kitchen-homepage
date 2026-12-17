@@ -13,9 +13,11 @@ const data=JSON.parse(fs.readFileSync(path.join(src,'data/site.json'),'utf8'));
 const history=JSON.parse(fs.readFileSync(path.join(src,'data/history.json'),'utf8'));
 assert.ok(data.events && data.nextEvent && Array.isArray(data.news));
 assert.ok(Array.isArray(history.posters)&&history.posters.length);
-if(data.nextEvent.status==='scheduled'){
-  assert.match(data.nextEvent.date,/^\d{4}-\d{2}-\d{2}$/);
-  assert.ok(data.events[data.nextEvent.type]&&data.nextEvent.title&&data.nextEvent.time&&data.nextEvent.menu);
+assert.ok(!data.upcomingEvents || Array.isArray(data.upcomingEvents));
+for(const event of [data.nextEvent,...(data.upcomingEvents||[])]){
+  if(event.status!=='scheduled')continue;
+  assert.match(event.date,/^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(data.events[event.type]&&event.title&&event.time&&event.menu);
 }
 const {renderHome}=require('../server.js');
 let html=renderHome({strict:true});

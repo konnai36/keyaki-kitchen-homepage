@@ -300,6 +300,16 @@ const renderEvent = (event, mapUrl) => {
   </article>`;
 };
 
+const renderUpcomingEvents = (data, eventTypes) => {
+  const today = getTokyoParts().day;
+  const events = [data.nextEvent, ...(data.upcomingEvents || [])]
+    .filter(event => event?.status === "scheduled" && event.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  return events.length
+    ? events.map(event => renderEvent({ ...(eventTypes[event.type] || {}), ...event }, data.organization?.mapUrl || "#")).join("")
+    : renderEvent(null, data.organization?.mapUrl || "#");
+};
+
 const renderFaq = (items = []) => items.map((item) =>
   `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`,
 ).join("");
@@ -330,7 +340,7 @@ const renderHome = ({strict = false} = {}) => {
     ).join("");
     return template
       .replace(/<!-- NEWS_START -->[\s\S]*?<!-- NEWS_END -->/, `<!-- NEWS_START -->${renderNews(data.news)}<!-- NEWS_END -->`)
-      .replace(/<!-- EVENT_START -->[\s\S]*?<!-- EVENT_END -->/, `<!-- EVENT_START -->${renderEvent({ ...(eventTypes[data.nextEvent?.type] || {}), ...data.nextEvent }, data.organization?.mapUrl || "#")}<!-- EVENT_END -->`)
+      .replace(/<!-- EVENT_START -->[\s\S]*?<!-- EVENT_END -->/, `<!-- EVENT_START -->${renderUpcomingEvents(data, eventTypes)}<!-- EVENT_END -->`)
       .replace(/<!-- PROGRAMS_START -->[\s\S]*?<!-- PROGRAMS_END -->/, `<!-- PROGRAMS_START -->${programs}<!-- PROGRAMS_END -->`)
       .replace(/<!-- PARTICIPANT_FAQ_START -->[\s\S]*?<!-- PARTICIPANT_FAQ_END -->/, `<!-- PARTICIPANT_FAQ_START -->${renderFaq(data.faq?.participants)}<!-- PARTICIPANT_FAQ_END -->`)
       .replace(/<!-- SUPPORT_FAQ_START -->[\s\S]*?<!-- SUPPORT_FAQ_END -->/, `<!-- SUPPORT_FAQ_START -->${renderFaq(data.faq?.support)}<!-- SUPPORT_FAQ_END -->`)
