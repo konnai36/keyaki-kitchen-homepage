@@ -3,9 +3,13 @@ analytics-data/
 analytics-data-dev/
 data/
 *.log
-*.jpg
 .git/
 .gitignore
 docker-compose*.yml
 README.md
 DEPLOYMENT.md
+
+.env*
+.github/
+ops/
+tests/
