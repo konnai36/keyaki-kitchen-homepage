@@ -19,40 +19,27 @@ sudo systemctl disable --now keyaki-homepage-deploy.timer
 ```
 既存の本番コンテナ、analytics-data、Cloudflare Tunnel/DNSは削除・変更しない。
 
-## 2. Pages Direct Uploadプロジェクトを用意
+## 2. Pages Git連携プロジェクトを用意
 
-GitHub Actionsのテスト合格がデプロイ条件となるため、PagesのGit自動連携は使わずDirect Uploadとする。Cloudflareの対象アカウントでWranglerにログインし、空のプロジェクトを作成（既存プロジェクトと名前が衝突しないように確認）。
+Cloudflare Pagesで既存のGitリポジトリをインポートし、konnai36/keyaki-kitchen-homepage を選択。
+- プロジェクト名: keyaki-kitchen-homepage
+- 本番ブランチ: main
+- フレームワーク: なし
+- ビルドコマンド: node scripts/build-pages.cjs
+- 出力ディレクトリ: dist
+- ルートディレクトリ: 空欄
+- 環境変数: NODE_VERSION=22、CF_PRODUCTION_ENABLED=false（本番）
 
-```bash
-npx wrangler@4 login
-npx wrangler@4 pages project create keyaki-kitchen-homepage --production-branch=main
-```
+初回mainはビルドスクリプトがまだ存在しないため失敗する。意図した状態であり、mainに追加して回避しない。本番の自動デプロイは設定で停止し、プレビューブランチをpreviewのみに限定。previewをpushして自動デプロイする。Cloudflare Accessでpreview URL（ブランチ別名と各デプロイURL）へのアクセスを許可したユーザーに限定。まだカスタムドメインを紐づけない。
 
-プロジェクト名は候補。作成されたPagesプロジェクトのproduction_branchがmainであることを確認。Cloudflare Accessでpreview URL（ブランチ別名と各デプロイURL）へのアクセスを許可したユーザーに限定。まだカスタムドメインを紐づけない。
-参考: https://developers.cloudflare.com/pages/get-started/direct-upload/
-https://developers.cloudflare.com/pages/configuration/preview-deployments/
+## 3. テストと公開制御
 
-## 3. GitHub Actionsの設定
-
-Cloudflare API Tokensで対象アカウントの Account / Cloudflare Pages / Edit を許可した専用トークンを作成。DNS・他サービス権限は不要。トークンはGitHub Settings → Secrets and variables → Actions → Secretsに直接入力し、チャットやソースに貼らない。
-https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/
-
-Secrets:
-- CLOUDFLARE_API_TOKEN
-- CLOUDFLARE_ACCOUNT_ID
-
-Variables:
-- CF_PAGES_PROJECT = 作成したプロジェクト名
-- CF_PRODUCTION_ENABLED = false（初期値）
-
-設定後、previewブランチに新しいコミットをpushするか対象のActionsを再実行。verifyジョブが通るとdeploy-previewでdistをアップロードする。Actionsログで実際のデプロイURLとSHAを確認。未設定ならCIだけ実行し、公開しない。
-
-Actionsのpages-preview artifactはテスト済み公開ファイル。初回の手動確認に使えるが、本番承認フローではdeploy-previewジョブの成功が必要。
+GitHub Actionsで静的ビルドの検証とPlaywrightを実行する。Cloudflare側のビルドではブランチを確認し、静的テストが合格した場合にdistを生成する。CloudflareとGitHub Actionsは並行実行され、previewへの配信そのものはPlaywright合格を待たない。人間へのプレビュー承認依頼は両方の成功を確認してから行う。GitHub直接連携のためAPIトークンは不要。本番は承認前にマージしない。可能ならmainの保護ルールでCIを必須にする。
 
 ## 4. 予約移行の検証
 
 現在の /reserve/ は旧ドメインのパスであり、Pagesの静的配信に切り替えると既存のTunnelパスルーティングを失う可能性がある。独立したHTTPSホスト（例として reserve.keyakigaoka.jp、まだ未設定）を作成・検証する。既存の予約LINEログインのcallback、Cookie、CORS、リンク、QRを確認し、実際に予約可能であることをテスト。旧ポスター作成画面の利用有無も確認して必要なら別ホストへ。
-GitHub Variablesに検証済みURLを設定：
+Cloudflare Pagesの本番環境変数に検証済みURLを設定：
 - RESERVATION_URL
 本番HPとは別ホストのHTTPS URL。/reserve/ の旧リンクは _redirects で移送（末尾のパスを保持）。/staff/ と /analytics/ は廃止（404）。
 本番向けのビルドは変数未設定時に失敗するようにしている。
@@ -60,8 +47,8 @@ GitHub Variablesに検証済みURLを設定：
 ## 5. 本番承認・切替
 
 1. previewの実URL・コミットSHA・CI結果を確認。
-2. ユーザーの明示承認を得る。CF_PRODUCTION_ENABLEDをtrueに設定する（承認前は禁止）。
-3. preview→mainのPRをマージ。mainへの直接pushはデプロイ不可。main CIと、マージ元previewの実デプロイ成功、Git tree一致を確認して本番用ビルドとPagesアップロードを実行。
+2. ユーザーの明示承認を得る。Cloudflare Pagesの本番環境変数CF_PRODUCTION_ENABLEDをtrueに設定し、本番自動デプロイを有効にする（承認前は禁止）。
+3. previewのCI・実デプロイ・承認済みSHAを確認してからpreview→mainのPRをマージする。直接pushは禁止する運用とし、可能ならmain保護で強制する。Cloudflareが静的テストを実行して本番をビルドする。
 4. pages.dev本番URLで確認（この別名ではGA計測なし）。
 5. Cloudflareのカスタムドメインで既存 kitchen.keyakigaoka.jp をPagesへ移行する。現在のTunnelと競合するため切替前にDNSとルーティングを記録し、復旧手順を準備。承認の上で切替。
 6. 本番URL、予約、ポスター、GA4リアルタイムを確認。GA4の旧データは同一プロパティに保持。
