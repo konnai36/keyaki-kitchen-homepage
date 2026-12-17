@@ -16,7 +16,6 @@ function destination(name){
   return u.href.replace(/\/?$/,'/');
 }
 const reservation=preview?'':destination('RESERVATION_URL');
-const staff=preview?'':destination('STAFF_URL');
 const data=JSON.parse(fs.readFileSync(path.join(src,'data/site.json'),'utf8'));
 const history=JSON.parse(fs.readFileSync(path.join(src,'data/history.json'),'utf8'));
 assert.ok(data.events && data.nextEvent && Array.isArray(data.news));
@@ -27,6 +26,8 @@ if(data.nextEvent.status==='scheduled'){
 }
 const {renderHome}=require('../server.js');
 let html=renderHome({strict:true});
+html=html.replace(/　<a class="staff" href="\/staff\/">スタッフ用<\/a>/g,'');
+assert.ok(!html.includes('href="/staff/"'),'staff link remains');
 assert.ok(html.includes('けやきが丘地域食堂')&&html.includes('<!-- EVENT_START -->'));
 html=html.replace(/fetch\("\/api\/analytics\/track",\{[^\n]*?\}\)\.catch\(\(\)=>\{\}\);/,'');
 assert.ok(!html.includes('/api/analytics/track'),'legacy analytics request remains');
@@ -67,5 +68,5 @@ fs.writeFileSync(path.join(out,'index.html'),html);
 fs.writeFileSync(path.join(out,'404.html'),'<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>ページが見つかりません</title><p>ページが見つかりません。</p><a href="/">地域食堂ホームへ</a></html>');
 fs.writeFileSync(path.join(out,'_headers'),'/\n  Cache-Control: no-cache\n  X-Content-Type-Options: nosniff\n'+(preview?'/*\n  X-Robots-Tag: noindex, nofollow\n  Content-Security-Policy: script-src \'self\' \'unsafe-inline\'; connect-src \'self\'; form-action \'none\'; frame-src \'none\'; img-src \'self\' data:; base-uri \'self\'\n':''));
 if(preview)fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nDisallow: /\n');
-else fs.writeFileSync(path.join(out,'_redirects'),'/reserve '+reservation+' 302\n/reserve/* '+reservation+':splat 302\n/staff '+staff+' 302\n/staff/* '+staff+':splat 302\n/analytics '+staff+' 302\n/analytics/* '+staff+':splat 302\n');
+else fs.writeFileSync(path.join(out,'_redirects'),'/reserve '+reservation+' 302\n/reserve/* '+reservation+':splat 302\n');
 console.log('Built '+mode+' static site: '+out);
