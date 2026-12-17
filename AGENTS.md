@@ -17,3 +17,13 @@
 
 - デザインは白・生成りとブルーグレーを基調に、朝食はくすみピンク、夜はブルーグレー。生成AI風の装飾や情報の重複を避ける。アイコンは実在のフリー素材を使い、出典とライセンスを保存する（Lucide: https://github.com/lucide-icons/lucide、同梱LICENSE.txt）。いらすとやを追加するときは公式素材・規約を確認し、数を絞る。
 - 濃い緑は使用しない。文字は全体を日本語ゴシック体（Noto Sans JP、ヒラギノ角ゴ、游ゴシック、メイリオ等）に統一し、明朝体は使用しない。
+
+## ページ構成（固定名称）
+- HEADER: ヘッダー（サイト名・ナビ）
+- SCHEDULE: 開催予定（#next / data-section=schedule）
+- NEWS: お知らせ（#news / data-section=news）
+- ARCHIVE: 過去のポスター（#records / data-section=archive）
+- FAQ: よくある質問（#faq / data-section=faq、参加者・支援FAQ統合）
+- OVERVIEW: 団体概要・お問い合わせ（#contact / data-section=overview、開催内容・連絡先をoverview-cardに統合）
+- FOOTER: フッター
+- 2026-12-17 指示：独立したヒーロー、理念・紹介、ギャラリー、開催内容、募集、企業向け、statカード、contact-cardは復活させない。サイト名のみの簡潔な冒頭。旧情報のうちFAQ・連絡先は統合先に維持。

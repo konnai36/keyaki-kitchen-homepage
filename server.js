@@ -320,16 +320,14 @@ const renderNews = (items = []) => {
   if (!items.length) return "";
   const cards = items.map((item, index) => `<article class="news-card${index === 0 ? " is-latest" : ""}${item.important ? " is-important" : ""}"><div class="news-card-head">${index === 0 ? `<span class="news-latest">最新</span>` : ""}${item.category ? `<span class="news-category">${escapeHtml(item.category)}</span>` : ""}<p class="news-meta">${escapeHtml(item.date)}</p></div><h3>${escapeHtml(item.title)}</h3><p class="news-body">${escapeHtml(item.body)}</p>${item.linkUrl && item.linkLabel ? `<p class="news-action"><a class="button" href="${escapeHtml(item.linkUrl)}">${escapeHtml(item.linkLabel)}</a></p>` : ""}</article>`);
   const split = cards.slice(0,1).join("") + (cards.length > 1 ? `<details class="news-older"><summary>過去のお知らせ（${cards.length-1}件）</summary><div class="news-list">${cards.slice(1).join("")}</div></details>` : ""); 
-  return `<section class="news-section" aria-labelledby="news-title"><div class="shell"><div class="section-head"><h2 id="news-title">お知らせ</h2></div><div class="news-list">${split}</div></div></section>`;
+  return `<section class="news-section" id="news" data-section="news" aria-labelledby="news-title"><div class="shell"><div class="section-head"><h2 id="news-title">お知らせ</h2></div><div class="news-list">${split}</div></div></section>`;
 };
 
-const renderProgram = (item, index) => {
-  const isPending = item.status === "paused" || item.status === "planning";
-  const className = `program-card ${item.name === "朝ごはん" ? "event-breakfast" : "event-dinner"}${isPending ? " is-paused" : ""}`;
-  if (isPending) {
-    return `<article class="${className}"><span class="tag">${escapeHtml(item.name)}</span><h3>${escapeHtml(item.currentNotice || "今月はお休みです")}</h3><p>${escapeHtml(item.note)}</p></article>`;
-  }
-  return `<article class="${className}">${item.currentNotice ? `<p class="program-notice"><strong>${escapeHtml(item.currentNotice)}</strong></p>` : ""}<span class="tag">${escapeHtml(item.name)}</span><h3>${escapeHtml(item.schedule)}</h3><p class="price">大人 ${escapeHtml(item.adultPrice)} ／ 子ども（${escapeHtml(item.childAge)}）${escapeHtml(item.childPrice)}</p><p><strong>${escapeHtml(item.reservationStatus === "required" ? "予約必須" : item.reservationStatus === "recommended" ? "予約推奨" : "予約不要")}</strong><br>${escapeHtml(item.reservationMessage)}</p><p>会場：${escapeHtml(item.venue)}</p><p>${escapeHtml(item.note)}</p>${item.reservationStatus !== "none" && item.reservationUrl ? `<a class="button secondary" href="${escapeHtml(item.reservationUrl)}">${escapeHtml(item.name)}を予約する</a>` : ""}</article>`;
+const renderOverviewProgram = (events) => {
+  const b = events.breakfast || {};
+  const d = events.dinner || {};
+  const row = (label, event, time) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(event.schedule)}<br>${escapeHtml(time)}<br>大人${escapeHtml(event.adultPrice)}・18歳未満${escapeHtml(event.childPrice)}</dd></div>`;
+  return row("朝ごはん", b, b.time || "8:00〜10:00") + row("夜ごはん", d, d.time || "17:00〜20:00") + '<div><dt>予約</dt><dd>朝は予約制、夜は事前予約推奨。日程・受付状況は<a href="#next">開催予定</a>をご確認ください。</dd></div>';
 };
 
 const renderHome = ({strict = false} = {}) => {
@@ -337,17 +335,12 @@ const renderHome = ({strict = false} = {}) => {
   try {
     const data = JSON.parse(fs.readFileSync(path.join(publicDir, "data", "site.json"), "utf8"));
     const eventTypes = data.events || {};
-    const programs = Object.values(eventTypes).map(renderProgram).join("");
-    const stats = (data.stats || []).map((item) =>
-      `<div class="stat"><strong>${escapeHtml(item.value)}</strong><span>${escapeHtml(item.label)}</span></div>`,
-    ).join("");
     return template
       .replace(/<!-- NEWS_START -->[\s\S]*?<!-- NEWS_END -->/, `<!-- NEWS_START -->${renderNews(data.news)}<!-- NEWS_END -->`)
       .replace(/<!-- EVENT_START -->[\s\S]*?<!-- EVENT_END -->/, `<!-- EVENT_START -->${renderUpcomingEvents(data, eventTypes)}<!-- EVENT_END -->`)
-      .replace(/<!-- PROGRAMS_START -->[\s\S]*?<!-- PROGRAMS_END -->/, `<!-- PROGRAMS_START -->${programs}<!-- PROGRAMS_END -->`)
+      .replace(/<!-- OVERVIEW_PROGRAM_START -->[\s\S]*?<!-- OVERVIEW_PROGRAM_END -->/, `<!-- OVERVIEW_PROGRAM_START -->${renderOverviewProgram(eventTypes)}<!-- OVERVIEW_PROGRAM_END -->`)
       .replace(/<!-- PARTICIPANT_FAQ_START -->[\s\S]*?<!-- PARTICIPANT_FAQ_END -->/, `<!-- PARTICIPANT_FAQ_START -->${renderFaq(data.faq?.participants)}<!-- PARTICIPANT_FAQ_END -->`)
-      .replace(/<!-- SUPPORT_FAQ_START -->[\s\S]*?<!-- SUPPORT_FAQ_END -->/, `<!-- SUPPORT_FAQ_START -->${renderFaq(data.faq?.support)}<!-- SUPPORT_FAQ_END -->`)
-      .replace(/<!-- STATS_START -->[\s\S]*?<!-- STATS_END -->/, `<!-- STATS_START -->${stats}<!-- STATS_END -->`);
+      .replace(/<!-- SUPPORT_FAQ_START -->[\s\S]*?<!-- SUPPORT_FAQ_END -->/, `<!-- SUPPORT_FAQ_START -->${renderFaq(data.faq?.support)}<!-- SUPPORT_FAQ_END -->`);
   } catch (error) {
     if (strict) throw error;
     console.error("site content could not be rendered", error);

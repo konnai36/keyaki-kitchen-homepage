@@ -350,3 +350,21 @@ body *, button, input, select, textarea { font-family:inherit; }
 h1,h2,h3,h4,.brand,.brand small,.event-date .day,.stat strong,.hero-label,.intro-copy .big { font-family:var(--site-font); }
 footer { background:#e9edf1; color:#2d3238; border-top:1px solid #dce1e6; }
 footer a, footer .footer-inner a { color:#3e5f7c; }
+
+/* Five-section layout, with no promotional hero or duplicated cards. */
+.page-title { padding-top:24px; }
+.page-title h1 { font-size:clamp(1.3rem,3vw,1.8rem); margin:0; color:var(--dads-text); }
+#next { padding-top:18px; }
+#news,#records,#faq,#contact { padding:30px 0; border-top:1px solid var(--dads-border-light); }
+#records { background:#fff; }
+#contact .overview-card { max-width:860px; padding:16px 22px; }
+.overview-list div { grid-template-columns:8em minmax(0,1fr); overflow-wrap:anywhere; }
+.overview-list dd { min-width:0; }
+.overview-social { display:flex; flex-wrap:wrap; gap:16px; }
+@media(max-width:640px) {
+  .page-title { padding-top:16px; }
+  #next { padding-top:12px; }
+  #news,#records,#faq,#contact { padding:22px 0; }
+  #contact .overview-card { padding:10px 12px; }
+  .overview-list div { grid-template-columns:5em minmax(0,1fr); gap:8px; padding:8px 0; font-size:.9rem; }
+}

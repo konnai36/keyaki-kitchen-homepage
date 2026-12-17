@@ -20,6 +20,10 @@ test('static preview and production outputs',()=>{
     assert.equal(card.includes('class="button event-reserve"'),event.reservationOpen===true && event.reservationStatus!=='none' && !!event.reservationUrl,event.date);
     if(event.reservationOpen!==true)assert.match(card,/予約受付前|予約不要/);
   }
+  assert.deepEqual([...html.matchAll(/data-section="([^"]+)"/g)].map(m=>m[1]),['schedule','news','archive','faq','overview']);
+  for(const removed of ['class="contact-card"','class="stats"','id="about"','id="gallery"','id="program"','id="join"','id="support"','ごはんを囲めば','地域のみんなの食堂です','こんな場所を目指しています'])assert.ok(!html.includes(removed),removed);
+  assert.match(html,/団体概要・お問い合わせ/);
+  assert.match(html,/ボランティアとして関わりたい場合は/);
   assert.match(html,/プレビュー・確認用（未公開）/);
   assert.ok(!html.includes('href="/staff/"'));
   assert.ok(!html.includes('G-ZW6GPBE9HQ')&&!html.includes('/api/analytics/track'));
