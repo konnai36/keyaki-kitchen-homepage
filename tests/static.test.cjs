@@ -26,6 +26,7 @@ test('static preview and production outputs',()=>{
   for(const name of ["横浜市「こどもの居場所」","こども食堂ネットワーク","全国こども食堂支援センター・むすびえ","子育て支援情報サービスかながわ","タウンニュース 都筑区版","公式リンク集"])assert.ok(html.includes(name),name);
   assert.match(html,/リーダー候補を募集していますか/);
   assert.match(html,/ボランティア証明書を発行/);
+  for(const question of ['一人でも参加できますか','けやきが丘住宅の住民でなくても参加できますか','子どもだけでも参加できますか','赤ちゃん連れでも参加できますか','食物アレルギーがあっても参加できますか'])assert.ok(html.includes(question),question);
   assert.match(html,/総合型選抜（旧AO入試）/);
   assert.match(html,/世代を超えて食卓を囲み/);
   assert.match(html,/プレビュー・確認用（未公開）/);

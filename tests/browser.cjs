@@ -17,7 +17,7 @@ const fs=require('node:fs');
    assert.deepEqual(await page.locator('main [data-section]').evaluateAll(nodes=>nodes.map(e=>e.dataset.section)),['schedule','news','archive','faq','overview']);
    assert.equal(await page.locator('.overview-card').count(),1);
    assert.equal(await page.locator('.contact-card,.stats,.hero,.program-grid').count(),0);
-   assert.equal(await page.locator('#faq details').count(),7);
+   assert.equal(await page.locator('#faq details').count(),12);
    assert.equal(await page.locator('#faq details[open]').count(),0);
    const youthFaq=page.locator('#faq details').filter({hasText:'リーダー候補を募集していますか'});
    await youthFaq.locator('summary').click();
