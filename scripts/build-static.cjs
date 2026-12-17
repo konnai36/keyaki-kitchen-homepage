@@ -52,6 +52,7 @@ function copy(rel){
 }
 // Explicit public allow-list: do not publish entire html directory or raw photos.
 for(const rel of ['assets/favicon.svg','assets/dads.css','assets/hero-main-mosaic.webp','assets/activity-community-mosaic.webp','assets/activity-dining-mosaic.webp','assets/activity-cooking-mosaic.webp','assets/activity-meal.webp','assets/dads-icons/LICENSE.txt','assets/dads-icons/history_line.svg','assets/dads-icons/house_line.svg','assets/dads-icons/child_line.svg','assets/dads-icons/money_line.svg','assets/dads-icons/family_line.svg','assets/dads-icons/specialist_line.svg'])copy(rel);
+for(const name of ['sun.svg','moon.svg','calendar-days.svg','map-pin.svg','LICENSE.txt'])copy('assets/lucide/'+name);
 for(const p of history.posters)for(const key of ['thumb','image']){
   assert.match(p[key],/^assets\/kitchen_archive_\d{3}_(thumb|full|display)\.jpg$/);
   copy(p[key]);

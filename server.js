@@ -293,7 +293,7 @@ const renderEvent = (event, mapUrl) => {
   return `<article class="event-card event-${kind}" data-event-type="${kind}" data-reservation-open="${accepting ? "true" : "false"}" data-event-date="${escapeHtml(event.date)}">
     <div class="event-date"><span class="month">${escapeHtml(parts.month)}</span><span class="day">${escapeHtml(parts.day)}</span><span class="weekday">${escapeHtml(parts.weekday)}</span></div>
     <div class="event-body">
-      <h3 class="event-title">${escapeHtml(title)}</h3>
+      <h3 class="event-title"><img src="/assets/lucide/${kind === "breakfast" ? "sun" : "moon"}.svg" alt="" width="17" height="17"><span>${escapeHtml(title)}</span></h3>
       <p class="event-time">${escapeHtml(event.time)}<span class="event-price">大人${escapeHtml(event.adultPrice)}</span></p>
       ${menu ? `<p class="event-menu">${escapeHtml(menu)}</p>` : ""}
       ${event.capacity ? `<p class="event-note">定員：${escapeHtml(event.capacity)}</p>` : ""}

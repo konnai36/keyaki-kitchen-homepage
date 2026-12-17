@@ -1,19 +1,19 @@
 /*
  * Local style guide based on Digital Agency Design System (DADS) v2.
- * The community kitchen's orange is retained as the local primary color.
+ * A restrained sage/ivory palette, with dusty rose for breakfast and slate blue for dinner.
  */
 :root {
-  --dads-primary: #9c3200;
-  --dads-primary-hover: #7a2800;
-  --dads-primary-pale: #fff0e5;
-  --dads-link: #0017c1;
-  --dads-link-visited: #5b1a86;
-  --dads-text: #1a1a1a;
-  --dads-text-subtle: #4d4d4d;
-  --dads-border: #949494;
-  --dads-border-light: #d8d8d8;
+  --dads-primary: #405b49;
+  --dads-primary-hover: #304735;
+  --dads-primary-pale: #eef2eb;
+  --dads-link: #345b70;
+  --dads-link-visited: #70556f;
+  --dads-text: #29332e;
+  --dads-text-subtle: #56615b;
+  --dads-border: #9aa49c;
+  --dads-border-light: #dce2da;
   --dads-surface: #ffffff;
-  --dads-surface-alt: #f5f5f5;
+  --dads-surface-alt: #f5f5f0;
   --dads-focus: #ffd43d;
   --cream: #fff;
   --paper: #fff;
@@ -21,9 +21,9 @@
   --muted: var(--dads-text-subtle);
   --orange: var(--dads-primary);
   --orange-dark: var(--dads-primary-hover);
-  --yellow: #f8d9bd;
-  --green: #315b3a;
-  --green-pale: #edf5ef;
+  --yellow: #eee5d7;
+  --green: #405b49;
+  --green-pale: #edf2ec;
   --peach: var(--dads-primary-pale);
   --line: var(--dads-border-light);
   --shadow: none;
@@ -150,7 +150,7 @@ a:not(.button):not(.brand):not(.nav-cta):visited { color: var(--dads-link-visite
 .faq-list summary::after { color: var(--dads-primary); }
 .overview-list dt { color: var(--dads-text); }
 .contact-card { background: var(--dads-primary-pale); }
-footer { background: #1a1a1a; }
+footer { background: #29332e; }
 .mobile-action { border-radius: 8px; box-shadow: none; }
 
 @media (max-width: 900px) {
@@ -174,8 +174,8 @@ footer { background: #1a1a1a; }
 }
 
 /* Compact schedule cards and mobile layout: override earlier desktop grid rules. */
-.event-breakfast { --event-accent:#a12861; --event-pale:#fcebf3; --event-border:#e7aac7; }
-.event-dinner { --event-accent:#17569a; --event-pale:#eaf3ff; --event-border:#a9c8ee; }
+.event-breakfast { --event-accent:#91465e; --event-pale:#f7e9ed; --event-border:#e6d3da; }
+.event-dinner { --event-accent:#3e5f7c; --event-pale:#e9f0f6; --event-border:#cddce8; }
 #event-list { display:grid; gap:10px; min-width:0; }
 #event-list .event-card + .event-card { margin-top:0; }
 .event-card { grid-template-columns:104px minmax(0,1fr); border:1px solid var(--event-border); border-left:4px solid var(--event-accent); min-width:0; overflow-wrap:anywhere; }
@@ -284,3 +284,61 @@ footer { background: #1a1a1a; }
 }
 
 .event-card[data-reservation-open="false"] .event-policy { color:var(--dads-text-subtle); background:#f4f4f4; border-radius:4px; padding:4px 6px; }
+
+/* Editorial finish: calm, community-led, no gradients or decorative badges. */
+:root { --dads-warm:#faf9f5; --dads-ink:#29332e; }
+body { background:#fff; }
+.site-header { background:#fff; }
+.brand { color:var(--dads-primary); }
+.nav a:not(.nav-cta) { color:var(--dads-ink); text-decoration:none; }
+.nav a:not(.nav-cta):hover { text-decoration:underline; }
+.hero { background:var(--dads-warm); padding:36px 0; }
+.hero h1 { font-weight:700; color:var(--dads-ink); }
+.hero h1 em { color:var(--dads-primary); }
+.hero-label { display:none; }
+.hero-lead { color:var(--dads-text-subtle); font-weight:500; margin-bottom:0; }
+.section { padding:56px 0; }
+.section-head { margin-bottom:24px; }
+.section-kicker,.kicker { font-size:.8rem; font-weight:600; color:var(--dads-text-subtle); }
+.section h2,.news-section h2 { font-size:clamp(1.5rem,3vw,2rem); font-weight:700; }
+#next { background:#fff; padding:32px 0 36px; }
+#next .section-head { max-width:none; }
+.section-title-icon { display:flex; align-items:center; gap:9px; }
+.section-title-icon img { width:23px; height:23px; flex:none; opacity:.72; }
+.event-common a { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; }
+.event-common a img { width:16px; height:16px; opacity:.72; }
+.event-card { border:1px solid var(--event-border); border-left:3px solid var(--event-accent); border-radius:6px; background:#fff; }
+.event-card .event-date { background:var(--event-pale); }
+.event-title { color:var(--dads-ink); display:flex; gap:6px; align-items:baseline; }
+.event-title img { width:17px; height:17px; align-self:center; flex:none; opacity:.68; }
+.event-time { font-variant-numeric:tabular-nums; }
+.event-menu { color:var(--dads-text-subtle); }
+.event-card .event-reserve { background:var(--event-accent); border-color:var(--event-accent); border-radius:5px; }
+.event-card[data-reservation-open="false"] .event-policy { background:none; padding:0; color:var(--dads-text-subtle); }
+.news-section { background:var(--dads-warm); padding:30px 0; }
+.news-card.is-latest { border-color:var(--dads-border-light); }
+.news-card-head { gap:8px; }
+.news-latest { display:none; }
+.news-category { border:0; background:none; padding:0; color:var(--dads-text-subtle); min-height:0; font-size:.78rem; }
+.news-meta { font-size:.8rem; font-weight:400; }
+.news-card h3 { font-weight:700; }
+.news-action .button { background:white; color:var(--dads-primary); border:1px solid var(--dads-primary); border-radius:5px; min-height:44px; }
+.place-icon { background:transparent; width:38px; height:38px; }
+.place-card,.join-card,.support-card { border-radius:6px; }
+.welcome-list li { background:#fff; border:1px solid var(--dads-border-light); }
+.stat { background:var(--dads-warm); border:1px solid var(--dads-border-light); }
+.contact-card,.join { background:var(--dads-warm); }
+.mobile-action { background:var(--dads-primary); }
+footer { background:#304438; }
+@media(max-width:640px) {
+  .hero { padding:16px 0 22px; }
+  .hero-grid { gap:12px; }
+  .hero h1 { font-size:1.55rem; }
+  .hero-lead { font-size:.95rem; }
+  .section { padding:32px 0; }
+  #next,.news-section { padding:24px 0; }
+  .section-head { margin-bottom:14px; }
+  .section-title-icon img { width:20px; height:20px; }
+  .event-title img { width:15px; height:15px; }
+  .event-title { gap:4px; }
+}

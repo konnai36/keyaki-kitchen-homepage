@@ -40,7 +40,9 @@ const fs=require('node:fs');
        assert.equal(await card.locator('a.event-reserve').count(),1);
      }
      const color=await card.evaluate(e=>getComputedStyle(e).borderLeftColor);
-     assert.equal(color,kind==='breakfast'?'rgb(161, 40, 97)':'rgb(23, 86, 154)');
+     assert.equal(color,kind==='breakfast'?'rgb(145, 70, 94)':'rgb(62, 95, 124)');
+     assert.equal(await card.locator('.event-title img').getAttribute('src'),'/assets/lucide/'+(kind==='breakfast'?'sun':'moon')+'.svg');
+     assert.ok(await card.locator('.event-title img').evaluate(img=>img.complete&&img.naturalWidth>0));
      if(expected<=640)assert.ok((await card.boundingBox()).height<=230,'event card too tall '+name);
    }
    assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);
