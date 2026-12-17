@@ -20,8 +20,8 @@ test('static preview and production outputs',()=>{
     assert.equal(card.includes('class="button event-reserve"'),event.reservationOpen===true && event.reservationStatus!=='none' && !!event.reservationUrl,event.date);
     if(event.reservationOpen!==true)assert.match(card,/予約受付前|予約不要/);
   }
-  assert.deepEqual([...html.matchAll(/data-section="([^"]+)"/g)].map(m=>m[1]),['schedule','news','archive','faq','overview']);
-  for(const removed of ['class="contact-card"','class="stats"','id="about"','id="gallery"','id="program"','id="join"','id="support"','ごはんを囲めば','地域のみんなの食堂です','こんな場所を目指しています'])assert.ok(!html.includes(removed),removed);
+  assert.deepEqual([...html.matchAll(/data-section="([^"]+)"/g)].map(m=>m[1]),['schedule','news','archive','gallery','faq','overview']);
+  for(const removed of ['class="contact-card"','class="stats"','id="about"','id="program"','id="join"','id="support"','ごはんを囲めば','地域のみんなの食堂です','こんな場所を目指しています'])assert.ok(!html.includes(removed),removed);
   assert.match(html,/団体概要・お問い合わせ/);
   for(const name of ["横浜市「こどもの居場所」","こども食堂ネットワーク","全国こども食堂支援センター・むすびえ","子育て支援情報サービスかながわ","タウンニュース 都筑区版","公式リンク集"])assert.ok(html.includes(name),name);
   assert.match(html,/リーダー候補を募集していますか/);
@@ -34,6 +34,7 @@ test('static preview and production outputs',()=>{
   assert.ok(!html.includes('G-ZW6GPBE9HQ')&&!html.includes('/api/analytics/track'));
   assert.ok(!fs.existsSync(path.join(root,'dist/_redirects')));
   for(const name of ['analytics','poster','staff','assets/hero-main.webp','assets/hero.png','assets/activity-community.webp','assets/scene-smiles.webp','data/site.json'])assert.ok(!fs.existsSync(path.join(root,'dist',name)),name);
+  for(const name of ["activity-community-mosaic.webp","activity-dining-mosaic.webp","activity-cooking-mosaic.webp","activity-meal.webp"]){assert.ok(fs.existsSync(path.join(root,'dist/assets',name)),name);assert.ok(html.includes('/assets/'+name),name);}
   assert.ok(fs.existsSync(path.join(root,'dist/assets/kitchen_archive_001_thumb.jpg')));
   assert.ok(fs.existsSync(path.join(root,'dist/404.html')));
   assert.match(fs.readFileSync(path.join(root,'dist/_headers'),'utf8'),/noindex/);

@@ -14,8 +14,15 @@ const fs=require('node:fs');
    await page.goto('http://127.0.0.1:18743/',{waitUntil:'networkidle'});
    await page.locator('h1').waitFor();
    assert.match(await page.title(),/けやきが丘地域食堂/);
-   assert.deepEqual(await page.locator('main [data-section]').evaluateAll(nodes=>nodes.map(e=>e.dataset.section)),['schedule','news','archive','faq','overview']);
+   assert.deepEqual(await page.locator('main [data-section]').evaluateAll(nodes=>nodes.map(e=>e.dataset.section)),['schedule','news','archive','gallery','faq','overview']);
    assert.equal(await page.locator('.overview-card').count(),1);
+   assert.equal(await page.locator('#gallery img').count(),4);
+   for(const img of await page.locator('#gallery img').all()){
+     await img.scrollIntoViewIfNeeded();
+     await img.evaluate(e=>e.decode());
+     assert.ok(await img.evaluate(e=>e.naturalWidth>0));
+   }
+
    assert.equal(await page.locator('.contact-card,.stats,.hero,.program-grid').count(),0);
    assert.equal(await page.locator('#faq details').count(),12);
    assert.equal(await page.locator('#faq details[open]').count(),0);
@@ -31,7 +38,7 @@ const fs=require('node:fs');
    await page.waitForFunction(()=>{const a=document.querySelector('#poster-archive'),c=a.querySelector('.archive-card');return Math.abs(a.clientHeight-c.getBoundingClientRect().height)<=3});
    const poster=await page.locator('.poster-button img').first().evaluate(img=>({ratio:img.getBoundingClientRect().width/img.getBoundingClientRect().height,natural:img.naturalWidth/img.naturalHeight}));
    assert.ok(Math.abs(poster.ratio-poster.natural)<.025,'poster aspect ratio distorted');
-   assert.equal(await page.locator('main [data-section] > .shell > .section-head').count(),5);
+   assert.equal(await page.locator('main [data-section] > .shell > .section-head').count(),6);
 
    await page.locator('.poster-button').first().click();
    await page.locator('#poster-modal.is-open').waitFor();

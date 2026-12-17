@@ -413,3 +413,11 @@ main > [data-section] > .shell > .section-head h2 { margin:0; line-height:1.4; }
 .overview-external-links li + li { margin-top:7px; }
 .overview-external-links li { line-height:1.55; }
 .overview-external-links small { display:block; font-size:.78rem; color:var(--dads-text-subtle); }
+
+/* GALLERY: real activity photographs, no promotional copy or decorative frames. */
+#gallery { padding:24px 0; background:#fff; }
+.activity-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.activity-gallery figure { margin:0; min-width:0; }
+.activity-gallery img { width:100%; height:auto; display:block; border-radius:3px; }
+@media(max-width:900px) { .activity-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) { #gallery { padding:18px 0; } .activity-gallery { gap:5px; } }
