@@ -1,19 +1,19 @@
 /*
  * Local style guide based on Digital Agency Design System (DADS) v2.
- * The community kitchen's orange is retained as the local primary color.
+ * A restrained ivory and blue-grey palette, with dusty rose for breakfast and slate blue for dinner.
  */
 :root {
-  --dads-primary: #9c3200;
-  --dads-primary-hover: #7a2800;
-  --dads-primary-pale: #fff0e5;
-  --dads-link: #0017c1;
-  --dads-link-visited: #5b1a86;
-  --dads-text: #1a1a1a;
-  --dads-text-subtle: #4d4d4d;
-  --dads-border: #949494;
-  --dads-border-light: #d8d8d8;
+  --dads-primary: #526578;
+  --dads-primary-hover: #3f5061;
+  --dads-primary-pale: #f0f3f6;
+  --dads-link: #345b70;
+  --dads-link-visited: #70556f;
+  --dads-text: #2d3238;
+  --dads-text-subtle: #606770;
+  --dads-border: #a1a7ad;
+  --dads-border-light: #dce1e6;
   --dads-surface: #ffffff;
-  --dads-surface-alt: #f5f5f5;
+  --dads-surface-alt: #f5f5f0;
   --dads-focus: #ffd43d;
   --cream: #fff;
   --paper: #fff;
@@ -21,9 +21,9 @@
   --muted: var(--dads-text-subtle);
   --orange: var(--dads-primary);
   --orange-dark: var(--dads-primary-hover);
-  --yellow: #f8d9bd;
-  --green: #315b3a;
-  --green-pale: #edf5ef;
+  --yellow: #eee5d7;
+  --green: #526578;
+  --green-pale: #f0f3f6;
   --peach: var(--dads-primary-pale);
   --line: var(--dads-border-light);
   --shadow: none;
@@ -35,11 +35,11 @@ html { scroll-padding-top: 88px; }
 body {
   background: var(--dads-surface);
   color: var(--dads-text);
-  font-family: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Yu Gothic", sans-serif;
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif;
   font-size: 17px;
   line-height: 1.75;
 }
-h1, h2, h3 { font-family: inherit; letter-spacing: 0; }
+h1, h2, h3 { font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; letter-spacing: 0; }
 h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.4; }
 h3 { line-height: 1.5; }
 a:not(.button):not(.brand):not(.nav-cta) { color: var(--dads-link); text-decoration: underline; text-underline-offset: .18em; }
@@ -56,8 +56,8 @@ a:not(.button):not(.brand):not(.nav-cta):visited { color: var(--dads-link-visite
   backdrop-filter: none;
 }
 .header-inner { min-height: 80px; height: auto; }
-.brand { color: var(--dads-text); font-family: inherit; font-size: 1.25rem; }
-.brand small { color: var(--dads-text-subtle); font-family: inherit; font-size: .875rem; letter-spacing: .02em; }
+.brand { color: var(--dads-text); font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; font-size: 1.25rem; }
+.brand small { color: var(--dads-text-subtle); font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; font-size: .875rem; letter-spacing: .02em; }
 .nav { gap: 8px; font-size: 1rem; }
 .nav a { padding: 12px 10px; border-radius: 4px; text-decoration: underline; text-underline-offset: .2em; }
 .nav .nav-cta { padding: 10px 18px; border-radius: 8px; background: var(--dads-primary); }
@@ -76,7 +76,7 @@ a:not(.button):not(.brand):not(.nav-cta):visited { color: var(--dads-link-visite
 .hero-lead { font-size: 1.25rem; line-height: 1.7; }
 .hero-sub { color: var(--dads-text-subtle); }
 .hero-visual img { border: 0; border-radius: 8px; box-shadow: none; }
-.hero-label { right: 16px; bottom: -18px; padding: 10px 16px; border: 2px solid var(--dads-primary); border-radius: 8px; background: #fff; color: var(--dads-primary); font-family: inherit; transform: none; box-shadow: none; }
+.hero-label { right: 16px; bottom: -18px; padding: 10px 16px; border: 2px solid var(--dads-primary); border-radius: 8px; background: #fff; color: var(--dads-primary); font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; transform: none; box-shadow: none; }
 
 .quick { background: var(--dads-surface-alt); color: var(--dads-text); border-block: 1px solid var(--dads-border-light); }
 .quick-grid { min-height: 104px; }
@@ -124,7 +124,7 @@ a:not(.button):not(.brand):not(.nav-cta):visited { color: var(--dads-link-visite
 }
 .event-card { border-top: 6px solid var(--dads-primary); }
 .event-date { background: var(--dads-primary-pale); color: var(--dads-text); }
-.event-date .day, .intro-copy .big, .stat strong { font-family: inherit; }
+.event-date .day, .intro-copy .big, .stat strong { font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; }
 .countdown, .tag { border-radius: 4px; background: var(--dads-primary-pale); color: var(--dads-primary); }
 .place-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 8px; background: var(--dads-primary-pale); }
 .place-icon img { width: 32px; height: 32px; }
@@ -150,7 +150,7 @@ a:not(.button):not(.brand):not(.nav-cta):visited { color: var(--dads-link-visite
 .faq-list summary::after { color: var(--dads-primary); }
 .overview-list dt { color: var(--dads-text); }
 .contact-card { background: var(--dads-primary-pale); }
-footer { background: #1a1a1a; }
+footer { background: #2d3238; }
 .mobile-action { border-radius: 8px; box-shadow: none; }
 
 @media (max-width: 900px) {
@@ -174,8 +174,8 @@ footer { background: #1a1a1a; }
 }
 
 /* Compact schedule cards and mobile layout: override earlier desktop grid rules. */
-.event-breakfast { --event-accent:#a12861; --event-pale:#fcebf3; --event-border:#e7aac7; }
-.event-dinner { --event-accent:#17569a; --event-pale:#eaf3ff; --event-border:#a9c8ee; }
+.event-breakfast { --event-accent:#91465e; --event-pale:#f7e9ed; --event-border:#e6d3da; }
+.event-dinner { --event-accent:#3e5f7c; --event-pale:#e9f0f6; --event-border:#cddce8; }
 #event-list { display:grid; gap:10px; min-width:0; }
 #event-list .event-card + .event-card { margin-top:0; }
 .event-card { grid-template-columns:104px minmax(0,1fr); border:1px solid var(--event-border); border-left:4px solid var(--event-accent); min-width:0; overflow-wrap:anywhere; }
@@ -281,4 +281,160 @@ footer { background: #1a1a1a; }
   .event-policy { font-size:.68rem; }
   .event-card .event-date { justify-content:center; }
   .news-section { padding:24px 0; }
+}
+
+.event-card[data-reservation-open="false"] .event-policy { color:var(--dads-text-subtle); background:#f4f4f4; border-radius:4px; padding:4px 6px; }
+
+/* Editorial finish: calm, community-led, no gradients or decorative badges. */
+:root { --dads-warm:#faf9f5; --dads-ink:#2d3238; }
+body { background:#fff; }
+.site-header { background:#fff; }
+.brand { color:var(--dads-primary); }
+.nav a:not(.nav-cta) { color:var(--dads-ink); text-decoration:none; }
+.nav a:not(.nav-cta):hover { text-decoration:underline; }
+.hero { background:var(--dads-warm); padding:36px 0; }
+.hero h1 { font-weight:700; color:var(--dads-ink); }
+.hero h1 em { color:var(--dads-primary); }
+.hero-label { display:none; }
+.hero-lead { color:var(--dads-text-subtle); font-weight:500; margin-bottom:0; }
+.section { padding:56px 0; }
+.section-head { margin-bottom:24px; }
+.section-kicker,.kicker { font-size:.8rem; font-weight:600; color:var(--dads-text-subtle); }
+.section h2,.news-section h2 { font-size:clamp(1.5rem,3vw,2rem); font-weight:700; }
+#next { background:#fff; padding:32px 0 36px; }
+#next .section-head { max-width:none; }
+.section-title-icon { display:flex; align-items:center; gap:9px; }
+.section-title-icon img { width:23px; height:23px; flex:none; opacity:.72; }
+.event-common a { display:inline-flex; align-items:center; gap:3px; white-space:nowrap; }
+.event-common a img { width:16px; height:16px; opacity:.72; }
+.event-card { border:1px solid var(--event-border); border-left:3px solid var(--event-accent); border-radius:6px; background:#fff; }
+.event-card .event-date { background:var(--event-pale); }
+.event-title { color:var(--dads-ink); display:flex; gap:6px; align-items:baseline; }
+.event-title img { width:17px; height:17px; align-self:center; flex:none; opacity:.68; }
+.event-time { font-variant-numeric:tabular-nums; }
+.event-menu { color:var(--dads-text-subtle); }
+.event-card .event-reserve { background:var(--event-accent); border-color:var(--event-accent); border-radius:5px; }
+.event-card[data-reservation-open="false"] .event-policy { background:none; padding:0; color:var(--dads-text-subtle); }
+.news-section { background:var(--dads-warm); padding:30px 0; }
+.news-card.is-latest { border-color:var(--dads-border-light); }
+.news-card-head { gap:8px; }
+.news-latest { display:none; }
+.news-category { border:0; background:none; padding:0; color:var(--dads-text-subtle); min-height:0; font-size:.78rem; }
+.news-meta { font-size:.8rem; font-weight:400; }
+.news-card h3 { font-weight:700; }
+.news-action .button { background:white; color:var(--dads-primary); border:1px solid var(--dads-primary); border-radius:5px; min-height:44px; }
+.place-icon { background:transparent; width:38px; height:38px; }
+.place-card,.join-card,.support-card { border-radius:6px; }
+.welcome-list li { background:#fff; border:1px solid var(--dads-border-light); }
+.stat { background:var(--dads-warm); border:1px solid var(--dads-border-light); }
+.contact-card,.join { background:var(--dads-warm); }
+.mobile-action { background:var(--dads-primary); }
+footer { background:#e9edf1; }
+@media(max-width:640px) {
+  .hero { padding:16px 0 22px; }
+  .hero-grid { gap:12px; }
+  .hero h1 { font-size:1.55rem; }
+  .hero-lead { font-size:.95rem; }
+  .section { padding:32px 0; }
+  #next,.news-section { padding:24px 0; }
+  .section-head { margin-bottom:14px; }
+  .section-title-icon img { width:20px; height:20px; }
+  .event-title img { width:15px; height:15px; }
+  .event-title { gap:4px; }
+}
+
+/* Consistent Japanese Gothic typography, including dates, headings and controls. */
+:root { --site-font: "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Droid Sans Japanese",sans-serif; }
+html, body { font-family:var(--site-font); }
+body *, button, input, select, textarea { font-family:inherit; }
+h1,h2,h3,h4,.brand,.brand small,.event-date .day,.stat strong,.hero-label,.intro-copy .big { font-family:var(--site-font); }
+footer { background:#e9edf1; color:#2d3238; border-top:1px solid #dce1e6; }
+footer a, footer .footer-inner a { color:#3e5f7c; }
+
+/* Five-section layout, with no promotional hero or duplicated cards. */
+.page-title { padding-top:24px; }
+.page-title h1 { font-size:clamp(1.3rem,3vw,1.8rem); margin:0; color:var(--dads-text); }
+#next { padding-top:18px; }
+#news,#records,#faq,#contact { padding:30px 0; border-top:1px solid var(--dads-border-light); }
+#records { background:#fff; }
+#contact .overview-card { max-width:860px; padding:16px 22px; }
+.overview-list div { grid-template-columns:8em minmax(0,1fr); overflow-wrap:anywhere; }
+.overview-list dd { min-width:0; }
+.overview-social { display:flex; flex-wrap:wrap; gap:16px; }
+@media(max-width:640px) {
+  .page-title { padding-top:16px; }
+  #next { padding-top:12px; }
+  #news,#records,#faq,#contact { padding:22px 0; }
+  #contact .overview-card { padding:10px 12px; }
+  .overview-list div { grid-template-columns:5em minmax(0,1fr); gap:8px; padding:8px 0; font-size:.9rem; }
+}
+
+/* Clearly separated sections; poster area follows the actual image dimensions. */
+main > [data-section] { border-top:2px solid #d5dce3; }
+main > [data-section] > .shell > .section-head { max-width:none; border-left:4px solid #526578; padding-left:11px; margin:0 0 14px; }
+main > [data-section] > .shell > .section-head h2 { margin:0; line-height:1.4; }
+#next .event-common { margin:5px 0 0; }
+#next { border-top:0; }
+#news,#faq { background:#f6f7f8; }
+#records,#contact { background:#fff; }
+#records .archive-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+#records .archive-heading .archive-nav { flex:none; margin:0; }
+#records .archive-nav button { width:44px; height:44px; }
+#records .archive { width:min(100%,420px); padding:0; margin:0 auto; align-items:flex-start; overflow-y:hidden; scrollbar-width:none; gap:8px; }
+#records .archive::-webkit-scrollbar { display:none; }
+#records .archive-card { flex:0 0 100%; align-self:flex-start; border:0; border-radius:0; background:#fff; }
+#records .poster-button { display:block; line-height:0; padding:0; margin:0; }
+#records .poster-button img { display:block; width:100%; height:auto; aspect-ratio:auto; object-fit:initial; background:transparent; }
+#records .archive-copy { padding:5px 0 0; }
+#records .archive-edition { margin:0; gap:6px; }
+#records .archive-title { margin:0; line-height:1.4; }
+#records { padding:22px 0; }
+@media(max-width:640px) {
+  main > [data-section] > .shell > .section-head { margin-bottom:10px; padding-left:8px; }
+  #records { padding:16px 0; }
+  #records .archive-heading h2 { font-size:1.25rem; }
+  #records .archive-status { font-size:.8rem; }
+}
+
+/* Compact FAQ: simple stacked rows; answers expand only on demand. */
+#faq .faq-list { display:block; background:#fff; border:1px solid var(--dads-border-light); border-radius:4px; overflow:hidden; }
+#faq .faq-list details { margin:0; padding:0 12px; border:0; border-bottom:1px solid var(--dads-border-light); border-radius:0; background:#fff; }
+#faq .faq-list details:last-child { border-bottom:0; }
+#faq .faq-list summary { min-height:44px; padding:8px 0; gap:8px; line-height:1.45; font-size:.94rem; font-weight:600; }
+#faq .faq-list summary::after { margin-left:auto; flex:none; }
+#faq .faq-list details p { margin:0; padding:0 0 12px; font-size:.92rem; line-height:1.7; overflow-wrap:anywhere; }
+@media(max-width:640px) {
+  #faq .faq-list details { padding:0 10px; }
+  #faq .faq-list summary { font-size:.9rem; }
+}
+
+/* External credentials and coverage: ordinary text links within OVERVIEW. */
+.overview-external-links { list-style:none; margin:0; padding:0; }
+.overview-external-links li + li { margin-top:7px; }
+.overview-external-links li { line-height:1.55; }
+.overview-external-links small { display:block; font-size:.78rem; color:var(--dads-text-subtle); }
+
+/* GALLERY: real activity photographs, no promotional copy or decorative frames. */
+#gallery { padding:24px 0; background:#fff; }
+.activity-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.activity-gallery figure { margin:0; min-width:0; }
+.activity-gallery img { width:100%; height:auto; display:block; border-radius:3px; }
+@media(max-width:900px) { .activity-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) { #gallery { padding:18px 0; } .activity-gallery { gap:5px; } }
+
+/* Mobile navigation starts below the actual sticky header, not a fixed viewport offset. */
+@media(max-width:900px) {
+  .site-header .nav { position:absolute; top:100%; bottom:auto; left:0; right:0; max-height:calc(100dvh - 100px); overflow-y:auto; padding:12px 20px; border-bottom:1px solid var(--dads-border-light); }
+  .site-header .nav-toggle { z-index:2; }
+}
+
+/* TOP PHOTO: one authentic activity photograph, compact on every viewport. */
+.page-title { padding-top:16px; }
+.top-photo { margin:10px 0 0; overflow:hidden; border-radius:4px; background:#f6f7f8; }
+.top-photo img { display:block; width:100%; height:clamp(150px,22vw,260px); object-fit:cover; object-position:center 55%; }
+@media(max-width:640px) {
+  .page-title { padding-top:12px; }
+  .top-photo { margin-top:7px; }
+  .top-photo img { height:clamp(125px,36vw,180px); }
+  #next { padding-top:12px; }
 }
