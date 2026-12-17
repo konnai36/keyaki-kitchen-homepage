@@ -10,6 +10,8 @@ const dataFile = path.join(dataDir, "analytics.json");
 const visitorCookie = "kk_visitor_id";
 const timezone = "Asia/Tokyo";
 const staffPassword = process.env.STAFF_PASSWORD || "";
+const previewMode = process.env.PREVIEW_MODE === "1";
+
 
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
@@ -365,6 +367,15 @@ const handleTrack = async (req, res) => {
   sendJson(res, 200, { ok: true });
 };
 
+const previewHome = (body) => {
+  if (!previewMode) return body;
+  return body
+    .replace(/<script\b[^>]*src=["'][^"']*googletagmanager\.com[^"']*["'][^>]*>\s*<\/script>/gi, "")
+    .replace(/<script>\s*window\.dataLayer[\s\S]*?<\/script>/gi, "")
+    .replace(/<\/head>/i, '<meta name="robots" content="noindex,nofollow"><script>document.addEventListener("click",function(e){const a=e.target.closest("a[href]");if(!a)return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||/^\\/reserve(?:\\/|$)/.test(u.pathname)){e.preventDefault();alert("プレビューでは外部リンク・予約操作は無効です。");}},true);</script></head>')
+    .replace(/<body>/i, '<body><div role="status" style="background:#854d0e;color:#fff;text-align:center;padding:8px;font-weight:bold">プレビュー・確認用（未公開）／予約・外部リンクは無効です</div>');
+};
+
 const serveStatic = (req, res, url) => {
   let pathname = decodeURIComponent(url.pathname);
   if (pathname === "/staff" || pathname.startsWith("/staff/")) {
@@ -375,7 +386,7 @@ const serveStatic = (req, res, url) => {
   }
 
   if (pathname === "/index.html") {
-    const body = renderHome();
+    const body = previewHome(renderHome());
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
     if (req.method === "HEAD") res.end();
     else res.end(body);
@@ -412,6 +423,15 @@ const serveStatic = (req, res, url) => {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
+  if (previewMode) {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    res.setHeader("Content-Security-Policy", "script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-src 'none'; img-src 'self' data:; base-uri 'self'");
+    if (/^\/reserve(?:\/|$)/.test(url.pathname)) {
+      res.writeHead(403, {"Content-Type":"text/plain; charset=utf-8"});
+      res.end("プレビューでは予約操作は無効です");
+      return;
+    }
+  }
 
   if (req.method === "POST" && url.pathname === "/api/analytics/track") {
     await handleTrack(req, res);
