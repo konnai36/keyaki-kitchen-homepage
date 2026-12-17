@@ -6,6 +6,7 @@ Requires=docker.service
 
 [Service]
 Type=oneshot
+EnvironmentFile=-/etc/keyaki-homepage-deploy.env
 ExecStart=/usr/local/sbin/keyaki-homepage-deploy
 TimeoutStartSec=20min
 UMask=0077
