@@ -8,7 +8,7 @@ GitHub preview → 静的ビルド・テスト → Cloudflare Pages preview → 
 - 本番： https://kitchen.keyakigaoka.jp/ （現在のOMVを切替まで維持）
 - プレビュー： https://preview.<PROJECT>.pages.dev/ （実際のURLはデプロイ後に確定）
 - GA4：既存の G-ZW6GPBE9HQ を維持。本番独自ドメインのブラウザだけで読み込む。previewとpages.dev本番別名では計測しない。
-- 予約：別ホストの既存予約サービスへ302。実際の接続先を確認するまで本番静的ビルド・公開を許可しない。スタッフ用アクセス解析画面は廃止しGA4に一本化。旧独自解析データはOMVに保管する。
+- 予約・POS・会計・ohsho：既存同一ホストのパスを維持し、Worker Routeから既存Tunnelに渡す。LINE callback、DNS、OMV設定は変更しない。スタッフ用解析画面は廃止しGA4に一本化。旧解析データを保管する。
 - 開催日：JSONからビルド時にHTML生成、カウントダウンと開催終了後の表示はブラウザで日本時間に更新。
 - プレビュー：noindex、外部リンク無効、GAなし。閲覧制限はCloudflare Access（noindexはアクセス制御ではない）。
 
@@ -36,13 +36,14 @@ Cloudflare Pagesで既存のGitリポジトリをインポートし、konnai36/k
 
 GitHub Actionsで静的ビルドの検証とPlaywrightを実行する。Cloudflare側のビルドではブランチを確認し、静的テストが合格した場合にdistを生成する。CloudflareとGitHub Actionsは並行実行され、previewへの配信そのものはPlaywright合格を待たない。人間へのプレビュー承認依頼は両方の成功を確認してから行う。GitHub直接連携のためAPIトークンは不要。本番は承認前にマージしない。可能ならmainの保護ルールでCIを必須にする。
 
-## 4. 予約移行の検証
+## 4. 既存TunnelとWorker Route
 
-現在の /reserve/ は旧ドメインのパスであり、Pagesの静的配信に切り替えると既存のTunnelパスルーティングを失う可能性がある。独立したHTTPSホスト（例として reserve.keyakigaoka.jp、まだ未設定）を作成・検証する。既存の予約LINEログインのcallback、Cookie、CORS、リンク、QRを確認し、実際に予約可能であることをテスト。旧ポスター作成画面の利用有無も確認して必要なら別ホストへ。
-Cloudflare Pagesの本番環境変数に検証済みURLを設定：
-- RESERVATION_URL
-本番HPとは別ホストのHTTPS URL。/reserve/ の旧リンクは _redirects で移送（末尾のパスを保持）。/staff/ と /analytics/ は廃止（404）。
-本番向けのビルドは変数未設定時に失敗するようにしている。
+DNSの kitchen.keyakigaoka.jp は既存Tunnelのまま。Pagesにカスタムドメインとして登録しない。
+既存Tunnelの /pos/* (8100), /reserve/* (8892), /ohsho* (8890), /account/* (8893), 最後の全体ルート (8094) を変更しない。
+Pages本番の pages.dev URLが成功したら、独立したWorker（例: keyaki-kitchen-router）を作成し、ops/pages-router.mjs を貼り付ける。WorkerのCustom DomainではなくRoute kitchen.keyakigaoka.jp/* を設定。既存のWorker Routeがないか確認する。業務パスは元リクエストをそのままTunnelへ、その他のGET/HEADは固定のPages本番へ。Cookie/AuthorizationはPagesに渡さない。
+必要なら業務パスのWorker除外ルートを追加しWorkerを経由しないようにする（例: kitchen.keyakigaoka.jp/reserve* → None、同様にpos*、ohsho*、account*）。より具体的なルート優先。除外が既存ルートと競合しないことを確認する。
+Worker配信前後で業務URL（予約ログイン・callback・POS・会計・ohsho）と静的画像・GA4を確認。Worker Routeを削除すると旧Tunnelへ戻る。旧OMVコンテナは確認完了まで停止しない。
+/staff/ と /analytics/ は静的版で廃止（404）。/poster/ も静的公開対象外のため、利用中なら切替前に別途運用方針を確認。
 
 ## 5. 本番承認・切替
 
@@ -50,9 +51,9 @@ Cloudflare Pagesの本番環境変数に検証済みURLを設定：
 2. ユーザーの明示承認を得る。Cloudflare Pagesの本番環境変数CF_PRODUCTION_ENABLEDをtrueに設定し、本番自動デプロイを有効にする（承認前は禁止）。
 3. previewのCI・実デプロイ・承認済みSHAを確認してからpreview→mainのPRをマージする。直接pushは禁止する運用とし、可能ならmain保護で強制する。Cloudflareが静的テストを実行して本番をビルドする。
 4. pages.dev本番URLで確認（この別名ではGA計測なし）。
-5. Cloudflareのカスタムドメインで既存 kitchen.keyakigaoka.jp をPagesへ移行する。現在のTunnelと競合するため切替前にDNSとルーティングを記録し、復旧手順を準備。承認の上で切替。
+5. 既存のDNSとTunnelは維持したまま、Worker Routeを有効化する。
 6. 本番URL、予約、ポスター、GA4リアルタイムを確認。GA4の旧データは同一プロパティに保持。
-7. 問題時はPagesのロールバック、初回切替なら旧TunnelへのDNS復旧。旧OMVは十分な確認が済むまで稼働させる。
+7. 問題時はPagesのロールバック、初回切替ならWorker Routeを削除して旧Tunnelに戻す。旧OMVは十分な確認が済むまで稼働させる。
 
 ## ローカルビルド
 
@@ -61,4 +62,4 @@ SITE_MODE=preview node scripts/build-static.cjs
 python3 -m http.server 18095 --bind 127.0.0.1 --directory dist
 ```
 
-現在はCloudflareアカウントへの直接操作が未実施。Pagesプロジェクト・Access・認証・予約実URL・DNSは要設定/検証。本番公開は禁止のまま。
+プレビューのPages配信成功は利用者が確認済み。Worker Routeの実機設定と本番配信、既存業務の動作は未検証。本番は承認後に切替。
