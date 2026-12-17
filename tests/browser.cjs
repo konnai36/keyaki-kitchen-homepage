@@ -14,6 +14,13 @@ const fs=require('node:fs');
    await page.goto('http://127.0.0.1:18743/',{waitUntil:'networkidle'});
    await page.locator('h1').waitFor();
    assert.match(await page.title(),/けやきが丘地域食堂/);
+   assert.equal(await page.locator('#top .top-photo img').count(),1);
+   const topPhoto=page.locator('#top .top-photo img');
+   await topPhoto.evaluate(img=>img.decode());
+   assert.ok(await topPhoto.evaluate(img=>img.naturalWidth>0));
+   const photoBox=await topPhoto.boundingBox();
+   assert.ok(photoBox.height<=(settings.viewport.width<=640?180:260)+1,'top photo takes too much vertical space');
+
    assert.deepEqual(await page.locator('main [data-section]').evaluateAll(nodes=>nodes.map(e=>e.dataset.section)),['schedule','news','archive','gallery','faq','overview']);
    assert.equal(await page.locator('.overview-card').count(),1);
    assert.equal(await page.locator('#gallery img').count(),4);

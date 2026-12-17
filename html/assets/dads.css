@@ -427,3 +427,14 @@ main > [data-section] > .shell > .section-head h2 { margin:0; line-height:1.4; }
   .site-header .nav { position:absolute; top:100%; bottom:auto; left:0; right:0; max-height:calc(100dvh - 100px); overflow-y:auto; padding:12px 20px; border-bottom:1px solid var(--dads-border-light); }
   .site-header .nav-toggle { z-index:2; }
 }
+
+/* TOP PHOTO: one authentic activity photograph, compact on every viewport. */
+.page-title { padding-top:16px; }
+.top-photo { margin:10px 0 0; overflow:hidden; border-radius:4px; background:#f6f7f8; }
+.top-photo img { display:block; width:100%; height:clamp(150px,22vw,260px); object-fit:cover; object-position:center 55%; }
+@media(max-width:640px) {
+  .page-title { padding-top:12px; }
+  .top-photo { margin-top:7px; }
+  .top-photo img { height:clamp(125px,36vw,180px); }
+  #next { padding-top:12px; }
+}
