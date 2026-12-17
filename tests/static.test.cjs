@@ -18,13 +18,13 @@ test('static preview and production outputs',()=>{
   assert.ok(fs.existsSync(path.join(root,'dist/assets/kitchen_archive_001_thumb.jpg')));
   assert.ok(fs.existsSync(path.join(root,'dist/404.html')));
   assert.match(fs.readFileSync(path.join(root,'dist/_headers'),'utf8'),/noindex/);
-  assert.throws(()=>build('production',{RESERVATION_URL:'https://kitchen.keyakigaoka.jp/reserve/'}));
-  html=build('production',{RESERVATION_URL:'https://reserve.example.org/'});
+  html=build('production');
   assert.match(html,/G-ZW6GPBE9HQ/);
   assert.ok(!html.includes('href="/staff/"'));
   assert.match(html,/location\.hostname==="kitchen\.keyakigaoka\.jp"/);
   assert.ok(!html.includes('data-preview-disabled')&&!html.includes('/api/analytics/track'));
-  assert.match(fs.readFileSync(path.join(root,'dist/_redirects'),'utf8'),/\/reserve\/\* https:\/\/reserve\.example\.org\/:splat 302/);
+  assert.ok(!fs.existsSync(path.join(root,'dist/_redirects')));
+  assert.match(html,/href="\/reserve\/"/);
   assert.ok(!fs.existsSync(path.join(root,'dist/analytics')));
   build('preview');
 });
