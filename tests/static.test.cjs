@@ -23,7 +23,10 @@ test('static preview and production outputs',()=>{
   assert.deepEqual([...html.matchAll(/data-section="([^"]+)"/g)].map(m=>m[1]),['schedule','news','archive','faq','overview']);
   for(const removed of ['class="contact-card"','class="stats"','id="about"','id="gallery"','id="program"','id="join"','id="support"','ごはんを囲めば','地域のみんなの食堂です','こんな場所を目指しています'])assert.ok(!html.includes(removed),removed);
   assert.match(html,/団体概要・お問い合わせ/);
-  assert.match(html,/ボランティアとして関わりたい場合は/);
+  assert.match(html,/リーダー候補を募集していますか/);
+  assert.match(html,/ボランティア証明書を発行/);
+  assert.match(html,/総合型選抜（旧AO入試）/);
+  assert.match(html,/世代を超えて食卓を囲み/);
   assert.match(html,/プレビュー・確認用（未公開）/);
   assert.ok(!html.includes('href="/staff/"'));
   assert.ok(!html.includes('G-ZW6GPBE9HQ')&&!html.includes('/api/analytics/track'));

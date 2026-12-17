@@ -395,3 +395,15 @@ main > [data-section] > .shell > .section-head h2 { margin:0; line-height:1.4; }
   #records .archive-heading h2 { font-size:1.25rem; }
   #records .archive-status { font-size:.8rem; }
 }
+
+/* Compact FAQ: simple stacked rows; answers expand only on demand. */
+#faq .faq-list { display:block; background:#fff; border:1px solid var(--dads-border-light); border-radius:4px; overflow:hidden; }
+#faq .faq-list details { margin:0; padding:0 12px; border:0; border-bottom:1px solid var(--dads-border-light); border-radius:0; background:#fff; }
+#faq .faq-list details:last-child { border-bottom:0; }
+#faq .faq-list summary { min-height:44px; padding:8px 0; gap:8px; line-height:1.45; font-size:.94rem; font-weight:600; }
+#faq .faq-list summary::after { margin-left:auto; flex:none; }
+#faq .faq-list details p { margin:0; padding:0 0 12px; font-size:.92rem; line-height:1.7; overflow-wrap:anywhere; }
+@media(max-width:640px) {
+  #faq .faq-list details { padding:0 10px; }
+  #faq .faq-list summary { font-size:.9rem; }
+}
