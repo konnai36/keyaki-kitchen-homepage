@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check scripts/build-static.cjs && node --check scripts/static-site.js
-      - run: node --test tests/static.test.cjs
+      - run: node --test tests/static.test.cjs tests/pages-router.test.mjs
       - run: SITE_MODE=preview node scripts/build-static.cjs
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
