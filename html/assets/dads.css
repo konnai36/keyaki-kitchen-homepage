@@ -151,7 +151,6 @@ a:not(.button):not(.brand):not(.nav-cta):visited { color: var(--dads-link-visite
 .overview-list dt { color: var(--dads-text); }
 .contact-card { background: var(--dads-primary-pale); }
 footer { background: #2d3238; }
-.mobile-action { border-radius: 8px; box-shadow: none; }
 
 @media (max-width: 900px) {
   .nav { top: 80px; background: #fff; }
@@ -328,7 +327,6 @@ body { background:#fff; }
 .welcome-list li { background:#fff; border:1px solid var(--dads-border-light); }
 .stat { background:var(--dads-warm); border:1px solid var(--dads-border-light); }
 .contact-card,.join { background:var(--dads-warm); }
-.mobile-action { background:var(--dads-primary); }
 footer { background:#e9edf1; }
 @media(max-width:640px) {
   .hero { padding:16px 0 22px; }
@@ -438,3 +436,13 @@ main > [data-section] > .shell > .section-head h2 { margin:0; line-height:1.4; }
   .top-photo img { height:clamp(125px,36vw,180px); }
   #next { padding-top:12px; }
 }
+
+/* No persistent mobile CTA: sticky navigation already links to the schedule. */
+footer { padding:20px 0; }
+@media(max-width:640px) {
+  .footer-inner { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+}
+
+/* TOP introduction: a modest single sentence rather than a repeated site name. */
+.page-title h1 { font-size:clamp(1.05rem,2.1vw,1.5rem); font-weight:600; line-height:1.55; }
+@media(max-width:640px) { .page-title h1 { font-size:1.05rem; } }
