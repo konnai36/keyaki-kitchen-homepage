@@ -35,7 +35,7 @@ const fs=require('node:fs');
      assert.ok(['breakfast','dinner'].includes(kind));
      const color=await card.evaluate(e=>getComputedStyle(e).borderLeftColor);
      assert.equal(color,kind==='breakfast'?'rgb(161, 40, 97)':'rgb(23, 86, 154)');
-     if(expected<=640)assert.ok((await card.boundingBox()).height<=380,'event card too tall '+name);
+     if(expected<=640)assert.ok((await card.boundingBox()).height<=230,'event card too tall '+name);
    }
    assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);
    await context.close();

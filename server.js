@@ -282,22 +282,22 @@ const renderEvent = (event, mapUrl) => {
     return '<div class="event-pending"><h3>次回開催は準備中です</h3><p>新しい日程が決まり次第、こちらとSNSでお知らせします。</p></div>';
   }
   const parts = formatEventDate(event.date);
-  const meta = [
-    ["時間", event.time], ["メニュー", event.menu],
-    ["料金", `大人 ${event.adultPrice}／子ども（${event.childAge}）${event.childPrice}`],
-    ["場所", event.venue],
-  ];
-  if (event.capacity) meta.push(["定員", event.capacity]);
-  const reservationLabels = { required: "予約必須", recommended: "予約推奨", none: "予約不要" };
-  meta.push(["予約", reservationLabels[event.reservationStatus] || "最新案内をご確認ください"]);
-  const reservationButton = event.reservationStatus !== "none" && event.reservationUrl
-    ? `<a class="button" href="${escapeHtml(event.reservationUrl)}">予約ページへ</a>` : "";
   const kind = event.type === "breakfast" ? "breakfast" : "dinner";
+  const reservationLabels = { required: "要予約", recommended: "予約推奨", none: "予約不要" };
+  const title = event.title;
+  const menu = event.menu === title ? "" : event.menu;
+  const reservation = reservationLabels[event.reservationStatus] || "";
+  const reservationButton = event.reservationStatus !== "none" && event.reservationUrl
+    ? `<a class="button event-reserve" href="${escapeHtml(event.reservationUrl)}">予約</a>` : "";
   return `<article class="event-card event-${kind}" data-event-type="${kind}" data-event-date="${escapeHtml(event.date)}">
     <div class="event-date"><span class="month">${escapeHtml(parts.month)}</span><span class="day">${escapeHtml(parts.day)}</span><span class="weekday">${escapeHtml(parts.weekday)}</span></div>
-    <div class="event-body"><div class="event-top"><div><span class="tag">${kind === "breakfast" ? "朝ごはん" : "夜ごはん"}</span><h3 class="event-title">${escapeHtml(event.title)}</h3></div><span class="countdown">${escapeHtml(eventCountdown(event.date))}</span></div>
-    <dl class="event-meta">${meta.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
-    ${event.reservationMessage ? `<p class="event-note"><strong>${escapeHtml(event.reservationMessage)}</strong></p>` : ""}${event.note ? `<p class="event-note">${escapeHtml(event.note)}</p>` : ""}<div class="event-actions">${reservationButton}<a class="button secondary" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">地図を見る</a></div></div>
+    <div class="event-body">
+      <h3 class="event-title">${escapeHtml(title)}</h3>
+      <p class="event-time">${escapeHtml(event.time)}<span class="event-price">大人${escapeHtml(event.adultPrice)}</span></p>
+      ${menu ? `<p class="event-menu">${escapeHtml(menu)}</p>` : ""}
+      ${event.capacity ? `<p class="event-note">定員：${escapeHtml(event.capacity)}</p>` : ""}
+      <div class="event-actions">${reservation ? `<span class="event-policy">${escapeHtml(reservation)}</span>` : ""}${reservationButton}</div>
+    </div>
   </article>`;
 };
 
@@ -317,8 +317,9 @@ const renderFaq = (items = []) => items.map((item) =>
 
 const renderNews = (items = []) => {
   if (!items.length) return "";
-  const cards = items.map((item, index) => `<article class="news-card${index === 0 ? " is-latest" : ""}${item.important ? " is-important" : ""}"><div class="news-card-head">${index === 0 ? `<span class="news-latest">最新</span>` : ""}${item.category ? `<span class="news-category">${escapeHtml(item.category)}</span>` : ""}<p class="news-meta">${escapeHtml(item.date)}</p></div><h3>${escapeHtml(item.title)}</h3><p class="news-body">${escapeHtml(item.body)}</p>${item.linkUrl && item.linkLabel ? `<p class="news-action"><a class="button" href="${escapeHtml(item.linkUrl)}">${escapeHtml(item.linkLabel)}</a></p>` : ""}</article>`).join("");
-  return `<section class="news-section" aria-labelledby="news-title"><div class="shell"><div class="section-head"><span class="section-kicker">最新情報</span><h2 id="news-title">最新のお知らせ</h2><p>地域食堂からの活動報告や大切なご案内です。</p></div><div class="news-list">${cards}</div></div></section>`;
+  const cards = items.map((item, index) => `<article class="news-card${index === 0 ? " is-latest" : ""}${item.important ? " is-important" : ""}"><div class="news-card-head">${index === 0 ? `<span class="news-latest">最新</span>` : ""}${item.category ? `<span class="news-category">${escapeHtml(item.category)}</span>` : ""}<p class="news-meta">${escapeHtml(item.date)}</p></div><h3>${escapeHtml(item.title)}</h3><p class="news-body">${escapeHtml(item.body)}</p>${item.linkUrl && item.linkLabel ? `<p class="news-action"><a class="button" href="${escapeHtml(item.linkUrl)}">${escapeHtml(item.linkLabel)}</a></p>` : ""}</article>`);
+  const split = cards.slice(0,1).join("") + (cards.length > 1 ? `<details class="news-older"><summary>過去のお知らせ（${cards.length-1}件）</summary><div class="news-list">${cards.slice(1).join("")}</div></details>` : ""); 
+  return `<section class="news-section" aria-labelledby="news-title"><div class="shell"><div class="section-head"><h2 id="news-title">お知らせ</h2></div><div class="news-list">${split}</div></div></section>`;
 };
 
 const renderProgram = (item, index) => {
