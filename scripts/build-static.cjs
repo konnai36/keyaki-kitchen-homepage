@@ -8,14 +8,7 @@ const out=path.join(root,'dist');
 const mode=process.env.SITE_MODE||'preview';
 assert.ok(['preview','production'].includes(mode),'invalid SITE_MODE');
 const preview=mode==='preview';
-const origin='https://kitchen.keyakigaoka.jp';
-function destination(name){
-  const u=new URL(process.env[name]||'');
-  assert.ok(u.protocol==='https:' && u.origin!==origin && !u.username && !u.password && !u.search && !u.hash, name+' must be a verified HTTPS URL on a separate host');
-  assert.ok(!u.pathname.includes(' ') && !u.pathname.includes('*'),name+' invalid path');
-  return u.href.replace(/\/?$/,'/');
-}
-const reservation=preview?'':destination('RESERVATION_URL');
+// Reservation and other business paths stay on the original hostname and Tunnel.
 const data=JSON.parse(fs.readFileSync(path.join(src,'data/site.json'),'utf8'));
 const history=JSON.parse(fs.readFileSync(path.join(src,'data/history.json'),'utf8'));
 assert.ok(data.events && data.nextEvent && Array.isArray(data.news));
@@ -68,5 +61,4 @@ fs.writeFileSync(path.join(out,'index.html'),html);
 fs.writeFileSync(path.join(out,'404.html'),'<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>ページが見つかりません</title><p>ページが見つかりません。</p><a href="/">地域食堂ホームへ</a></html>');
 fs.writeFileSync(path.join(out,'_headers'),'/\n  Cache-Control: no-cache\n  X-Content-Type-Options: nosniff\n'+(preview?'/*\n  X-Robots-Tag: noindex, nofollow\n  Content-Security-Policy: script-src \'self\' \'unsafe-inline\'; connect-src \'self\'; form-action \'none\'; frame-src \'none\'; img-src \'self\' data:; base-uri \'self\'\n':''));
 if(preview)fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nDisallow: /\n');
-else fs.writeFileSync(path.join(out,'_redirects'),'/reserve '+reservation+' 302\n/reserve/* '+reservation+':splat 302\n');
 console.log('Built '+mode+' static site: '+out);
