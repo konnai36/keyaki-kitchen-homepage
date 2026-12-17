@@ -7,18 +7,18 @@
       "date": "2026年12月17日",
       "category": "開催のお知らせ",
       "title": "12月26日（土）は朝ラー！",
-      "body": "12月26日（土）の朝ごはんは「朝ラー」に決定しました。次回の第18回地域食堂は2027年1月24日（日）に開催予定です。詳細は次回の開催案内をご覧ください。",
+      "body": "12月26日（土）の朝ごはんは「朝ラー」に決定しました。2027年1月23日（土）も朝ごはんを開催します。朝の部は8:00〜10:00です。第18回地域食堂は1月24日（日）に開催予定です。",
       "linkUrl": "#next",
       "linkLabel": "開催案内を見る",
       "important": true
     },
     {
-      "date": "2026年11月24日",
-      "category": "予約受付",
-      "title": "今年の冬の王将餃子予約を開始しました",
-      "body": "冬の王将餃子の予約受付を開始しました。受取日や予約内容は、王将餃子予約システムでご確認ください。予約にはLINEログインが必要です。",
+      "date": "2026年12月17日",
+      "category": "冬休みのお知らせ",
+      "title": "冬休みの王将お子様弁当のご案内",
+      "body": "冬休みの王将お子様弁当もあります。受取日・受付状況・予約内容は、王将餃子予約システムでご確認ください。予約内容の確認にはLINEログインが必要です。",
       "linkUrl": "/ohsho/keyakigaoka/winter-2026",
-      "linkLabel": "王将餃子を予約する",
+      "linkLabel": "王将お子様弁当の案内・予約確認",
       "important": true
     },
     {
@@ -67,7 +67,7 @@
       "reservationStatus": "required",
       "reservationUrl": "/reserve/",
       "reservationMessage": "朝ごはんは予約制です。事前にご予約ください。",
-      "currentNotice": "12月26日（土） 朝ラー開催決定！",
+      "currentNotice": "朝の部は8:00〜10:00に開催します。",
       "note": "開催の有無・時間・メニューは、毎月の最新案内をご確認ください。"
     }
   },
@@ -76,12 +76,12 @@
     "status": "scheduled",
     "date": "2026-12-26",
     "title": "朝ごはん「朝ラー」",
-    "time": "詳細は後日ご案内",
+    "time": "8:00〜10:00",
     "menu": "朝ラー（朝ラーメン）",
     "capacity": null,
     "reservationUrl": "/reserve/",
     "reservationMessage": "予約受付状況は予約ページでご確認ください。",
-    "note": "開催時間などの詳細は、決まり次第お知らせします。"
+    "note": "朝からラーメンを楽しみましょう。"
   },
   "stats": [
     {
@@ -171,6 +171,18 @@
     "mapUrl": "https://maps.app.goo.gl/36VaLUTwikJ3qqoW7"
   },
   "upcomingEvents": [
+    {
+      "type": "breakfast",
+      "status": "scheduled",
+      "date": "2027-01-23",
+      "title": "1月の朝ごはん",
+      "time": "8:00〜10:00",
+      "menu": "決まり次第お知らせします",
+      "capacity": null,
+      "reservationUrl": "/reserve/",
+      "reservationMessage": "予約受付状況は予約ページでご確認ください。",
+      "note": "メニューなどの詳細は、決まり次第お知らせします。"
+    },
     {
       "type": "dinner",
       "status": "scheduled",
