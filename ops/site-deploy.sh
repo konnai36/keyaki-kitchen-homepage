@@ -46,10 +46,13 @@ health(){
 }
 run_preview(){
   local name=$1 bind=$2 img=$3
-  STAFF_PASSWORD="$preview_password" docker run -d --name "$name" --label org.okayu.site-deploy=preview --read-only --tmpfs /app/data --security-opt no-new-privileges --cap-drop ALL --cap-add NET_BIND_SERVICE -e STAFF_PASSWORD -e PREVIEW_MODE=1 -p "$bind:80" "$img" >/dev/null
+  local -a restart=()
+  if [[ "$name" == "$PREVIEW" ]]; then restart=(--restart unless-stopped); fi
+  STAFF_PASSWORD="$preview_password" docker run -d --name "$name" "${restart[@]}" --label org.okayu.site-deploy=preview --read-only --tmpfs /app/data --security-opt no-new-privileges --cap-drop ALL --cap-add NET_BIND_SERVICE -e STAFF_PASSWORD -e PREVIEW_MODE=1 -p "$bind:80" "$img" >/dev/null
 }
 # Only the preview branch is built; the exact verified image is later promoted.
-if [[ "$(read_state preview-sha)" != "$preview_sha" || "$(read_state preview-image)" == "" ]] && [[ "$(read_state preview-failed)" != "$preview_sha" ]]; then
+if [[ "$(read_state preview-sha)" != "$preview_sha" || "$(read_state preview-image)" == "" ]] || ! exists "$PREVIEW" || [[ "$(docker inspect -f '{{.State.Running}}' "$PREVIEW")" != true ]]; then
+  if [[ "$(read_state preview-failed)" == "$preview_sha" ]]; then say "Previous preview failure; waiting for manual retry or new commit"; exit 0; fi
   if ci_ok "$preview_sha" preview; then
     say "Building preview $preview_sha"
     img="keyaki-kitchen-homepage:preview-$preview_sha"
