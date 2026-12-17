@@ -37,3 +37,6 @@ CODEX_RESUME
 coverage/
 lighthouse-*.html
 lighthouse-*.json
+
+/dist/
+/test-results/
