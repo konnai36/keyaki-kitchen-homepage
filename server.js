@@ -10,6 +10,8 @@ const dataFile = path.join(dataDir, "analytics.json");
 const visitorCookie = "kk_visitor_id";
 const timezone = "Asia/Tokyo";
 const staffPassword = process.env.STAFF_PASSWORD || "";
+const previewMode = process.env.PREVIEW_MODE === "1";
+
 
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
@@ -290,7 +292,7 @@ const renderEvent = (event, mapUrl) => {
   meta.push(["予約", reservationLabels[event.reservationStatus] || "最新案内をご確認ください"]);
   const reservationButton = event.reservationStatus !== "none" && event.reservationUrl
     ? `<a class="button" href="${escapeHtml(event.reservationUrl)}">予約ページへ</a>` : "";
-  return `<article class="event-card">
+  return `<article class="event-card" data-event-date="${escapeHtml(event.date)}">
     <div class="event-date"><span class="month">${escapeHtml(parts.month)}</span><span class="day">${escapeHtml(parts.day)}</span><span class="weekday">${escapeHtml(parts.weekday)}</span></div>
     <div class="event-body"><div class="event-top"><div><span class="tag">次回開催</span><h3 class="event-title">${escapeHtml(event.title)}</h3></div><span class="countdown">${escapeHtml(eventCountdown(event.date))}</span></div>
     <dl class="event-meta">${meta.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
@@ -317,7 +319,7 @@ const renderProgram = (item, index) => {
   return `<article class="${className}">${item.currentNotice ? `<p class="program-notice"><strong>${escapeHtml(item.currentNotice)}</strong></p>` : ""}<span class="tag">${escapeHtml(item.name)}</span><h3>${escapeHtml(item.schedule)}</h3><p class="price">大人 ${escapeHtml(item.adultPrice)} ／ 子ども（${escapeHtml(item.childAge)}）${escapeHtml(item.childPrice)}</p><p><strong>${escapeHtml(item.reservationStatus === "required" ? "予約必須" : item.reservationStatus === "recommended" ? "予約推奨" : "予約不要")}</strong><br>${escapeHtml(item.reservationMessage)}</p><p>会場：${escapeHtml(item.venue)}</p><p>${escapeHtml(item.note)}</p>${item.reservationStatus !== "none" && item.reservationUrl ? `<a class="button secondary" href="${escapeHtml(item.reservationUrl)}">${escapeHtml(item.name)}を予約する</a>` : ""}</article>`;
 };
 
-const renderHome = () => {
+const renderHome = ({strict = false} = {}) => {
   const template = fs.readFileSync(path.join(publicDir, "index.html"), "utf8");
   try {
     const data = JSON.parse(fs.readFileSync(path.join(publicDir, "data", "site.json"), "utf8"));
@@ -334,6 +336,7 @@ const renderHome = () => {
       .replace(/<!-- SUPPORT_FAQ_START -->[\s\S]*?<!-- SUPPORT_FAQ_END -->/, `<!-- SUPPORT_FAQ_START -->${renderFaq(data.faq?.support)}<!-- SUPPORT_FAQ_END -->`)
       .replace(/<!-- STATS_START -->[\s\S]*?<!-- STATS_END -->/, `<!-- STATS_START -->${stats}<!-- STATS_END -->`);
   } catch (error) {
+    if (strict) throw error;
     console.error("site content could not be rendered", error);
     return template;
   }
@@ -365,6 +368,15 @@ const handleTrack = async (req, res) => {
   sendJson(res, 200, { ok: true });
 };
 
+const previewHome = (body) => {
+  if (!previewMode) return body;
+  return body
+    .replace(/<script\b[^>]*src=["'][^"']*googletagmanager\.com[^"']*["'][^>]*>\s*<\/script>/gi, "")
+    .replace(/<script>\s*window\.dataLayer[\s\S]*?<\/script>/gi, "")
+    .replace(/<\/head>/i, '<meta name="robots" content="noindex,nofollow"><script>document.addEventListener("click",function(e){const a=e.target.closest("a[href]");if(!a)return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||/^\\/reserve(?:\\/|$)/.test(u.pathname)){e.preventDefault();alert("プレビューでは外部リンク・予約操作は無効です。");}},true);</script></head>')
+    .replace(/<body>/i, '<body><div role="status" style="background:#854d0e;color:#fff;text-align:center;padding:8px;font-weight:bold">プレビュー・確認用（未公開）／予約・外部リンクは無効です</div>');
+};
+
 const serveStatic = (req, res, url) => {
   let pathname = decodeURIComponent(url.pathname);
   if (pathname === "/staff" || pathname.startsWith("/staff/")) {
@@ -375,7 +387,7 @@ const serveStatic = (req, res, url) => {
   }
 
   if (pathname === "/index.html") {
-    const body = renderHome();
+    const body = previewHome(renderHome());
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
     if (req.method === "HEAD") res.end();
     else res.end(body);
@@ -412,6 +424,15 @@ const serveStatic = (req, res, url) => {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
+  if (previewMode) {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    res.setHeader("Content-Security-Policy", "script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-src 'none'; img-src 'self' data:; base-uri 'self'");
+    if (/^\/reserve(?:\/|$)/.test(url.pathname)) {
+      res.writeHead(403, {"Content-Type":"text/plain; charset=utf-8"});
+      res.end("プレビューでは予約操作は無効です");
+      return;
+    }
+  }
 
   if (req.method === "POST" && url.pathname === "/api/analytics/track") {
     await handleTrack(req, res);

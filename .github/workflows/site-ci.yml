@@ -1,0 +1,46 @@
+name: Keyaki site CI
+on:
+  push:
+    branches: [preview, main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: keyaki-pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check scripts/build-static.cjs && node --check scripts/static-site.js
+      - run: node --test tests/static.test.cjs tests/pages-router.test.mjs
+      - run: SITE_MODE=preview node scripts/build-static.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser checks and screenshots
+        run: |
+          python3 -m http.server 18743 --bind 127.0.0.1 --directory dist &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:18743/ >/dev/null && break; sleep 1; done
+          node tests/browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages-preview
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-screenshots
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
