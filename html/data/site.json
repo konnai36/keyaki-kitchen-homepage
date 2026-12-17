@@ -138,7 +138,44 @@
     "email": "keyaki.community.kitchen@gmail.com",
     "instagramUrl": "https://www.instagram.com/keyaki.community.kitchen/",
     "lineUrl": "https://lin.ee/tHW65GE",
-    "mapUrl": "https://maps.app.goo.gl/DPkSCJdUmFun7nYd6"
+    "mapUrl": "https://maps.app.goo.gl/DPkSCJdUmFun7nYd6",
+    "links": [
+      {
+        "label": "公式リンク集",
+        "url": "https://link.okayu-llc.jp/keyaki-kitchen",
+        "group": "official"
+      },
+      {
+        "label": "横浜市「こどもの居場所」",
+        "url": "https://www.city.yokohama.lg.jp/kosodate-kyoiku/ibasyo/find-shien.html",
+        "group": "network",
+        "description": "登録"
+      },
+      {
+        "label": "こども食堂ネットワーク",
+        "url": "http://kodomoshokudou-network.com/",
+        "group": "network",
+        "description": "参加"
+      },
+      {
+        "label": "全国こども食堂支援センター・むすびえ",
+        "url": "https://musubie.yoshida-p.net/index.php",
+        "group": "network",
+        "description": "ネットワーク参加"
+      },
+      {
+        "label": "子育て支援情報サービスかながわ",
+        "url": "https://c.rakuraku.or.jp/npo/fact?id=2011&page=12",
+        "group": "media",
+        "description": "団体情報掲載"
+      },
+      {
+        "label": "タウンニュース 都筑区版",
+        "url": "https://www.townnews.co.jp/0104/2025/08/07/796406.html",
+        "group": "media",
+        "description": "2025年8月7日掲載・地域食堂の立ち上げ"
+      }
+    ]
   },
   "upcomingEvents": [
     {

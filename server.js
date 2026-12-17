@@ -330,6 +330,15 @@ const renderOverviewProgram = (events) => {
   return row("朝ごはん", b, b.time || "8:00〜10:00") + row("夜ごはん", d, d.time || "17:00〜20:00") + '<div><dt>予約</dt><dd>朝は予約制、夜は事前予約推奨。日程・受付状況は<a href="#next">開催予定</a>をご確認ください。</dd></div>';
 };
 
+const renderOverviewLinks = (links = []) => {
+  const groups = [["official", "リンク集"], ["network", "登録・所属"], ["media", "外部掲載"]];
+  return groups.map(([group,label]) => {
+    const items = links.filter(item => item.group === group);
+    if (!items.length) return "";
+    return `<div class="overview-link-row"><dt>${escapeHtml(label)}</dt><dd><ul class="overview-external-links">${items.map(item => `<li><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.label)}</a>${item.description ? `<small>${escapeHtml(item.description)}</small>` : ""}</li>`).join("")}</ul></dd></div>`;
+  }).join("");
+};
+
 const renderHome = ({strict = false} = {}) => {
   const template = fs.readFileSync(path.join(publicDir, "index.html"), "utf8");
   try {
@@ -339,6 +348,7 @@ const renderHome = ({strict = false} = {}) => {
       .replace(/<!-- NEWS_START -->[\s\S]*?<!-- NEWS_END -->/, `<!-- NEWS_START -->${renderNews(data.news)}<!-- NEWS_END -->`)
       .replace(/<!-- EVENT_START -->[\s\S]*?<!-- EVENT_END -->/, `<!-- EVENT_START -->${renderUpcomingEvents(data, eventTypes)}<!-- EVENT_END -->`)
       .replace(/<!-- OVERVIEW_PROGRAM_START -->[\s\S]*?<!-- OVERVIEW_PROGRAM_END -->/, `<!-- OVERVIEW_PROGRAM_START -->${renderOverviewProgram(eventTypes)}<!-- OVERVIEW_PROGRAM_END -->`)
+      .replace(/<!-- OVERVIEW_LINKS_START -->[\s\S]*?<!-- OVERVIEW_LINKS_END -->/, `<!-- OVERVIEW_LINKS_START -->${renderOverviewLinks(data.organization?.links)}<!-- OVERVIEW_LINKS_END -->`)
       .replace(/<!-- PARTICIPANT_FAQ_START -->[\s\S]*?<!-- PARTICIPANT_FAQ_END -->/, `<!-- PARTICIPANT_FAQ_START -->${renderFaq(data.faq?.participants)}<!-- PARTICIPANT_FAQ_END -->`)
       .replace(/<!-- SUPPORT_FAQ_START -->[\s\S]*?<!-- SUPPORT_FAQ_END -->/, `<!-- SUPPORT_FAQ_START -->${renderFaq(data.faq?.support)}<!-- SUPPORT_FAQ_END -->`);
   } catch (error) {

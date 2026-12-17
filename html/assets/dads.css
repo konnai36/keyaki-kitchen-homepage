@@ -407,3 +407,9 @@ main > [data-section] > .shell > .section-head h2 { margin:0; line-height:1.4; }
   #faq .faq-list details { padding:0 10px; }
   #faq .faq-list summary { font-size:.9rem; }
 }
+
+/* External credentials and coverage: ordinary text links within OVERVIEW. */
+.overview-external-links { list-style:none; margin:0; padding:0; }
+.overview-external-links li + li { margin-top:7px; }
+.overview-external-links li { line-height:1.55; }
+.overview-external-links small { display:block; font-size:.78rem; color:var(--dads-text-subtle); }
