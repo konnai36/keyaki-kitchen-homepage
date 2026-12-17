@@ -1,106 +1,78 @@
-# けやきが丘地域食堂HP CI/CD運用
+# 地域食堂HP — Cloudflare Pages CI/CD
 
-## 目的
+## 構成
 
-相談 → AIによる編集 → 自動テスト → OMVプレビュー → 人間の承認 → 本番公開。既存の本番コンテナとアクセス解析データを維持する。
+GitHub preview → 静的ビルド・テスト → Cloudflare Pages preview → 人間が承認 → PRをmainへマージ → main CI → Pages production。
+公開サイトにNode.jsサーバーは不要。server.jsは移行中の旧OMVとビルド時HTML生成にのみ残す。公開対象は dist/ の明示許可ファイルのみ。旧アクセス解析、スタッフ用画面、ポスター作成ツール、未匿名化写真を静的公開しない。
 
-| 環境 | ブランチ | ポート | データ |
-|---|---|---|---|
-| 本番 | main | 8094（既存） | analytics-data（既存） |
-| プレビュー | preview | 127.0.0.1:18095（候補、空き確認必須） | tmpfsのテスト解析 |
-| 既存開発 | 任意 | 127.0.0.1:18094 | analytics-data-dev |
+- 本番： https://kitchen.keyakigaoka.jp/ （現在のOMVを切替まで維持）
+- プレビュー： https://preview.<PROJECT>.pages.dev/ （実際のURLはデプロイ後に確定）
+- GA4：既存の G-ZW6GPBE9HQ を維持。本番独自ドメインのブラウザだけで読み込む。previewとpages.dev本番別名では計測しない。
+- 予約・スタッフ：別ホストの既存業務サービスへ302。実際の接続先を確認するまで本番静的ビルド・公開を許可しない。過去の独自解析はOMVに保管。スタッフ画面の新しいアクセス解析値はGA4で確認する。旧独自解析APIへの新規ページビュー送信は停止。
+- 開催日：JSONからビルド時にHTML生成、カウントダウンと開催終了後の表示はブラウザで日本時間に更新。
+- プレビュー：noindex、外部リンク無効、GAなし。閲覧制限はCloudflare Access（noindexはアクセス制御ではない）。
 
-本番URL https://kitchen.keyakigaoka.jp/ は維持。プレビューは初期状態では外部非公開。プレビュー用の別ドメインを設定するなら、Cloudflare Accessを先に有効にし、プレビューの予約パスを本番予約サービスにルーティングしないこと。noindexだけではアクセス制御にならない。
-
-## 日々の運用
-
-1. ChatGPT/Codexと変更内容を相談し、previewブランチへコミット。
-2. GitHub ActionsでJSON、ポスター画像、HTTP、スタッフ画面の認証、解析API、Playwright（PC/モバイル）の検証。スクリーンショットはActionsのartifact。
-3. OMVが5分ごとにCI合格版を取得し、Docker候補をビルド・確認してプレビューに配置する。
-4. 人間がプレビューを確認。NGならpreviewで再修正。OKなら当該コミットSHAを確認しpreview→mainのPRをマージする（AIに明示承認してマージを依頼してもよい）。
-5. OMVがmainのCI合格、マージされたPR、プレビューSHA、Git treeの一致を照合し、プレビューと同一イメージを本番へ昇格する。直接mainにpushしただけでは公開しない。
-6. 本番のHTTP・コンテンツ・画像を確認。異常時は旧イメージへ復帰を試みる。
-
-承認から本番反映までの間にpreviewを進めないこと。mainの保護はGitHub設定で別途有効化推奨。リポジトリの書込権限は本番へのコード実行権限につながるため限定する。
-
-## 初回セットアップ（OMV）
-
-前提: git、Docker Compose v2、gh CLI、curl、openssl、flock、systemd。rootで実行する場合の例。既存Git認証や作業ツリーを壊さない。
+## 1. 最初に旧OMV自動更新を停止（導入した場合のみ）
 
 ```bash
-sudo -i
-cd /srv/keyaki-kitchen-homepage
-git status --short
-git remote -v
-docker inspect -f '{{index .Config.Labels "com.docker.compose.project.working_dir"}} {{index .Config.Labels "com.docker.compose.project.config_files"}}' keyakigaoka-shokudo
-ss -lnt | grep -E ':(8094|18094|18095)\b' || true
-command -v gh
+sudo systemctl disable --now keyaki-homepage-deploy.timer
 ```
+既存の本番コンテナ、analytics-data、Cloudflare Tunnel/DNSは削除・変更しない。
 
-追跡ファイルのローカル修正がある場合は停止し、先に調整する。既存コンテナの構成が上記と異なる場合も停止する。
+## 2. Pages Direct Uploadプロジェクトを用意
 
-非公開リポジトリなので、デプロイ専用のfine-grained PAT（対象リポジトリのみ、Contents / Actions / Pull requests をRead、Metadata Read）を推奨。GitHubで発行し、以下のファイルにviで直接保存する。トークンはチャットやGitHubに貼らない。既にrootのgh認証がある場合はその利用も可能だが、最小権限の専用トークンを推奨。
+GitHub Actionsのテスト合格がデプロイ条件となるため、PagesのGit自動連携は使わずDirect Uploadとする。Cloudflareの対象アカウントでWranglerにログインし、空のプロジェクトを作成（既存プロジェクトと名前が衝突しないように確認）。
 
 ```bash
-umask 077
-vi /etc/keyaki-homepage-deploy.env
-chmod 600 /etc/keyaki-homepage-deploy.env
+npx wrangler@4 login
+npx wrangler@4 pages project create keyaki-kitchen-homepage --production-branch=main
 ```
 
-ファイル内容:
-```ini
-GH_TOKEN=発行した読み取り専用トークン
-```
+プロジェクト名は候補。作成されたPagesプロジェクトのproduction_branchがmainであることを確認。Cloudflare Accessでpreview URL（ブランチ別名と各デプロイURL）へのアクセスを許可したユーザーに限定。まだカスタムドメインを紐づけない。
+参考: https://developers.cloudflare.com/pages/get-started/direct-upload/
+https://developers.cloudflare.com/pages/configuration/preview-deployments/
 
-初回だけ現在のmain作業ツリーを変更せずpreviewを取得し、登録済みスクリプトをレビューして配置する。
+## 3. GitHub Actionsの設定
+
+Cloudflare API Tokensで対象アカウントの Account / Cloudflare Pages / Edit を許可した専用トークンを作成。DNS・他サービス権限は不要。トークンはGitHub Settings → Secrets and variables → Actions → Secretsに直接入力し、チャットやソースに貼らない。
+https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/
+
+Secrets:
+- CLOUDFLARE_API_TOKEN
+- CLOUDFLARE_ACCOUNT_ID
+
+Variables:
+- CF_PAGES_PROJECT = 作成したプロジェクト名
+- CF_PRODUCTION_ENABLED = false（初期値）
+
+設定後、previewブランチに新しいコミットをpushするか対象のActionsを再実行。verifyジョブが通るとdeploy-previewでdistをアップロードする。Actionsログで実際のデプロイURLとSHAを確認。未設定ならCIだけ実行し、公開しない。
+
+Actionsのpages-preview artifactはテスト済み公開ファイル。初回の手動確認に使えるが、本番承認フローではdeploy-previewジョブの成功が必要。
+
+## 4. 予約・スタッフ移行の検証
+
+現在の /reserve/ は旧ドメインのパスであり、Pagesの静的配信に切り替えると既存のTunnelパスルーティングを失う可能性がある。独立したHTTPSホスト（例として reserve.keyakigaoka.jp、staff等、まだ未設定）を作成・検証する。既存の予約LINEログインのcallback、Cookie、CORS、リンク、QRを確認し、実際に予約可能であることをテスト。スタッフは既存認証の維持を確認。旧ポスター作成画面の利用有無も確認して必要なら別ホストへ。
+GitHub Variablesに検証済みURLを設定：
+- RESERVATION_URL
+- STAFF_URL
+いずれも本番HPとは別ホストのHTTPS URL。/reserve/ と /staff/、/analytics/ の旧リンクは _redirects で移送（末尾のパスを保持）。
+本番向けのビルドは変数未設定時に失敗するようにしている。
+
+## 5. 本番承認・切替
+
+1. previewの実URL・コミットSHA・CI結果を確認。
+2. ユーザーの明示承認を得る。CF_PRODUCTION_ENABLEDをtrueに設定する（承認前は禁止）。
+3. preview→mainのPRをマージ。mainへの直接pushはデプロイ不可。main CIと、マージ元previewの実デプロイ成功、Git tree一致を確認して本番用ビルドとPagesアップロードを実行。
+4. pages.dev本番URLで確認（この別名ではGA計測なし）。
+5. Cloudflareのカスタムドメインで既存 kitchen.keyakigaoka.jp をPagesへ移行する。現在のTunnelと競合するため切替前にDNSとルーティングを記録し、復旧手順を準備。承認の上で切替。
+6. 本番URL、予約、スタッフ画面、ポスター、GA4リアルタイムを確認。GA4の旧データは同一プロパティに保持。
+7. 問題時はPagesのロールバック、初回切替なら旧TunnelへのDNS復旧。旧OMVは十分な確認が済むまで稼働させる。
+
+## ローカルビルド
 
 ```bash
-set -a
-. /etc/keyaki-homepage-deploy.env
-set +a
-gh auth status --hostname github.com
-git -c credential.helper= -c 'credential.helper=!gh auth git-credential' fetch https://github.com/konnai36/keyaki-kitchen-homepage.git +refs/heads/preview:refs/remotes/origin/preview
-tmp=$(mktemp -d)
-for f in site-deploy.sh keyaki-homepage-deploy.service keyaki-homepage-deploy.timer; do
-  git show "origin/preview:ops/$f" > "$tmp/$f"
-done
-bash -n "$tmp/site-deploy.sh"
-less "$tmp/site-deploy.sh"
-install -m 0755 "$tmp/site-deploy.sh" /usr/local/sbin/keyaki-homepage-deploy
-install -m 0644 "$tmp/keyaki-homepage-deploy.service" /etc/systemd/system/
-install -m 0644 "$tmp/keyaki-homepage-deploy.timer" /etc/systemd/system/
-rm -rf "$tmp"
-unset GH_TOKEN
-systemctl daemon-reload
-systemctl start keyaki-homepage-deploy.service
-journalctl -u keyaki-homepage-deploy.service -n 60 --no-pager
+SITE_MODE=preview node scripts/build-static.cjs
+python3 -m http.server 18095 --bind 127.0.0.1 --directory dist
 ```
 
-ログに PREVIEW READY が出たら、OMV上で確認:
-```bash
-curl -fsS http://127.0.0.1:18095/ | head -c 500
-cat /var/lib/keyaki-homepage-deploy/preview-sha
-systemctl enable --now keyaki-homepage-deploy.timer
-systemctl list-timers keyaki-homepage-deploy.timer
-```
-
-PCからはSSHポートフォワード（OMVにSSHできるアカウントとアドレスを使用）:
-```bash
-ssh -N -L 18095:127.0.0.1:18095 user@OMV
-```
-ブラウザで http://127.0.0.1:18095/ 。スマートフォン等から確認したい場合はCloudflare Access付きの別ホスト名を設定する。プレビューは外部リンクの通常クリックを止め、予約パスを拒否、GAスクリプトを除去する。本番予約のURLを直接開いたりコピーして使用しないこと。プレビュー専用スタッフパスワードはOMVの /var/lib/keyaki-homepage-deploy/preview-password に保存される。
-
-## 運用・復旧
-
-```bash
-journalctl -u keyaki-homepage-deploy.service -n 100 --no-pager
-cat /var/lib/keyaki-homepage-deploy/preview-sha
-cat /var/lib/keyaki-homepage-deploy/production-sha
-systemctl disable --now keyaki-homepage-deploy.timer
-```
-
-失敗後は原因を解消してから該当の failed 状態ファイルを削除して再試行する。CI失敗時は既存環境を維持。初期プレビュー反映は本番公開ではない。本番公開前に既存analytics-dataを日時付きバックアップし、旧イメージにタグを付ける。DB/解析データ自体の巻き戻しはしない。本番更新時に短時間の停止がある。Compose変更は自動適用しない。自動デプロイスクリプトそのものは自動更新せず、レビュー後に再installする。
-
-本番作業ツリーは変更しないため、Git checkoutのHEADではなく production-sha と実際のコンテナイメージが稼働版を表す。手動で既存の本番build/upを実行すると旧コードに戻る可能性があるので、この運用に切替後は手動更新を併用しない。導入前の最初の確認では既存本番を維持し、最初のPRマージまで本番更新しない。
-
-現時点ではOMVへの直接接続・実機デプロイ未検証。まずプレビューを起動し、承認後の初回本番反映を確認する。
+現在はCloudflareアカウントへの直接操作が未実施。Pagesプロジェクト・Access・認証・予約/スタッフ実URL・DNSは要設定/検証。本番公開は禁止のまま。
