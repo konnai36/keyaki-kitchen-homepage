@@ -15,6 +15,12 @@ const fs=require('node:fs');
    await page.locator('h1').waitFor();
    assert.match(await page.title(),/けやきが丘地域食堂/);
    assert.ok(await page.getByText('プレビュー・確認用（未公開）',{exact:false}).isVisible());
+   await page.locator('.poster-button').first().waitFor();
+   await page.locator('.poster-button').first().click();
+   await page.locator('#poster-modal.is-open').waitFor();
+   await page.locator('.poster-close').click();
+   assert.ok(await page.locator('[data-preview-disabled]').count()>0);
+   assert.equal(await page.locator('a.staff').getAttribute('href'),'#');
    if(name==='mobile'){const toggle=page.locator('.nav-toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');await toggle.click()}
    await page.screenshot({path:'test-results/'+name+'.png',fullPage:true,animations:'disabled'});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'horizontal overflow '+name);
