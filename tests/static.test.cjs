@@ -23,6 +23,7 @@ test('static preview and production outputs',()=>{
   assert.deepEqual([...html.matchAll(/data-section="([^"]+)"/g)].map(m=>m[1]),['schedule','news','archive','gallery','faq','overview']);
   for(const removed of ['class="contact-card"','class="stats"','id="about"','id="program"','id="join"','id="support"','ごはんを囲めば','地域のみんなの食堂です','こんな場所を目指しています'])assert.ok(!html.includes(removed),removed);
   assert.match(html,/class="top-photo"><img src="\/assets\/activity-community-mosaic.webp"/);
+  assert.ok(!html.includes("mobile-action")&&!html.includes("ctaBlockers"));
   assert.match(html,/団体概要・お問い合わせ/);
   for(const name of ["横浜市「こどもの居場所」","こども食堂ネットワーク","全国こども食堂支援センター・むすびえ","子育て支援情報サービスかながわ","タウンニュース 都筑区版","公式リンク集"])assert.ok(html.includes(name),name);
   assert.match(html,/リーダー候補を募集していますか/);

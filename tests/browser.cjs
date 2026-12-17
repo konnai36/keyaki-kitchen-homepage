@@ -23,6 +23,10 @@ const fs=require('node:fs');
 
    assert.deepEqual(await page.locator('main [data-section]').evaluateAll(nodes=>nodes.map(e=>e.dataset.section)),['schedule','news','archive','gallery','faq','overview']);
    assert.equal(await page.locator('.overview-card').count(),1);
+   assert.equal(await page.locator('.mobile-action').count(),0);
+   assert.equal(await page.locator('#site-nav a[href="#next"]').count(),1);
+   assert.ok(await page.locator('footer').evaluate(e=>parseFloat(getComputedStyle(e).paddingBottom)<=24));
+
    assert.equal(await page.locator('#gallery img').count(),4);
    for(const img of await page.locator('#gallery img').all()){
      await img.scrollIntoViewIfNeeded();
