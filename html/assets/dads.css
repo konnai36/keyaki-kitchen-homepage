@@ -368,3 +368,30 @@ footer a, footer .footer-inner a { color:#3e5f7c; }
   #contact .overview-card { padding:10px 12px; }
   .overview-list div { grid-template-columns:5em minmax(0,1fr); gap:8px; padding:8px 0; font-size:.9rem; }
 }
+
+/* Clearly separated sections; poster area follows the actual image dimensions. */
+main > [data-section] { border-top:2px solid #d5dce3; }
+main > [data-section] > .shell > .section-head { max-width:none; border-left:4px solid #526578; padding-left:11px; margin:0 0 14px; }
+main > [data-section] > .shell > .section-head h2 { margin:0; line-height:1.4; }
+#next .event-common { margin:5px 0 0; }
+#next { border-top:0; }
+#news,#faq { background:#f6f7f8; }
+#records,#contact { background:#fff; }
+#records .archive-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+#records .archive-heading .archive-nav { flex:none; margin:0; }
+#records .archive-nav button { width:44px; height:44px; }
+#records .archive { width:min(100%,420px); padding:0; margin:0 auto; align-items:flex-start; overflow-y:hidden; scrollbar-width:none; gap:8px; }
+#records .archive::-webkit-scrollbar { display:none; }
+#records .archive-card { flex:0 0 100%; align-self:flex-start; border:0; border-radius:0; background:#fff; }
+#records .poster-button { display:block; line-height:0; padding:0; margin:0; }
+#records .poster-button img { display:block; width:100%; height:auto; aspect-ratio:auto; object-fit:initial; background:transparent; }
+#records .archive-copy { padding:5px 0 0; }
+#records .archive-edition { margin:0; gap:6px; }
+#records .archive-title { margin:0; line-height:1.4; }
+#records { padding:22px 0; }
+@media(max-width:640px) {
+  main > [data-section] > .shell > .section-head { margin-bottom:10px; padding-left:8px; }
+  #records { padding:16px 0; }
+  #records .archive-heading h2 { font-size:1.25rem; }
+  #records .archive-status { font-size:.8rem; }
+}

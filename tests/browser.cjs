@@ -20,6 +20,12 @@ const fs=require('node:fs');
    assert.ok(await page.locator('#faq details').count()>8);
    assert.ok(await page.getByText('プレビュー・確認用（未公開）',{exact:false}).isVisible());
    await page.locator('.poster-button').first().waitFor();
+   await page.waitForFunction(()=>{const img=document.querySelector('.poster-button img');return img?.complete&&img.naturalWidth>0});
+   await page.waitForFunction(()=>{const a=document.querySelector('#poster-archive'),c=a.querySelector('.archive-card');return Math.abs(a.clientHeight-c.getBoundingClientRect().height)<=3});
+   const poster=await page.locator('.poster-button img').first().evaluate(img=>({ratio:img.getBoundingClientRect().width/img.getBoundingClientRect().height,natural:img.naturalWidth/img.naturalHeight}));
+   assert.ok(Math.abs(poster.ratio-poster.natural)<.025,'poster aspect ratio distorted');
+   assert.equal(await page.locator('main [data-section] > .shell > .section-head').count(),5);
+
    await page.locator('.poster-button').first().click();
    await page.locator('#poster-modal.is-open').waitFor();
    await page.locator('.poster-close').click();
