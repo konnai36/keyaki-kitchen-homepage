@@ -72,7 +72,8 @@
     "capacity": null,
     "reservationUrl": "/reserve/",
     "reservationMessage": "予約受付状況は予約ページでご確認ください。",
-    "note": "朝からラーメンを楽しみましょう。"
+    "note": "朝からラーメンを楽しみましょう。",
+    "reservationOpen": true
   },
   "stats": [
     {
@@ -170,9 +171,10 @@
       "time": "8:00〜10:00",
       "menu": "メニュー未定",
       "capacity": null,
-      "reservationUrl": "/reserve/",
-      "reservationMessage": "予約受付状況は予約ページでご確認ください。",
-      "note": "メニューなどの詳細は、決まり次第お知らせします。"
+      "reservationUrl": null,
+      "reservationMessage": "予約受付開始までお待ちください。",
+      "note": "メニューなどの詳細は、決まり次第お知らせします。",
+      "reservationOpen": false
     },
     {
       "type": "dinner",
@@ -182,9 +184,10 @@
       "time": "17:00〜20:00（予定）",
       "menu": "豚丼・汁物（副菜検討中）",
       "capacity": null,
-      "reservationUrl": "/reserve/",
-      "reservationMessage": "予約受付状況は予約ページでご確認ください。",
-      "note": "メニューの詳細などは決まり次第お知らせします。"
+      "reservationUrl": null,
+      "reservationMessage": "予約受付開始までお待ちください。",
+      "note": "メニューの詳細などは決まり次第お知らせします。",
+      "reservationOpen": false
     }
   ]
 }

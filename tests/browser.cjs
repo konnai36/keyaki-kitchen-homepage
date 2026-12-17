@@ -33,6 +33,12 @@ const fs=require('node:fs');
    for(const card of await page.locator('.event-card').all()){
      const kind=await card.getAttribute('data-event-type');
      assert.ok(['breakfast','dinner'].includes(kind));
+     if(await card.getAttribute('data-reservation-open')==='false'){
+       assert.equal(await card.locator('a.event-reserve').count(),0);
+       assert.equal(await card.locator('.event-policy').textContent(), '予約受付前');
+     }else{
+       assert.equal(await card.locator('a.event-reserve').count(),1);
+     }
      const color=await card.evaluate(e=>getComputedStyle(e).borderLeftColor);
      assert.equal(color,kind==='breakfast'?'rgb(161, 40, 97)':'rgb(23, 86, 154)');
      if(expected<=640)assert.ok((await card.boundingBox()).height<=230,'event card too tall '+name);

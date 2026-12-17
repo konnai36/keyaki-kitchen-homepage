@@ -286,10 +286,11 @@ const renderEvent = (event, mapUrl) => {
   const reservationLabels = { required: "要予約", recommended: "予約推奨", none: "予約不要" };
   const title = event.title;
   const menu = event.menu === title ? "" : event.menu;
-  const reservation = reservationLabels[event.reservationStatus] || "";
-  const reservationButton = event.reservationStatus !== "none" && event.reservationUrl
+  const accepting = event.reservationOpen === true;
+  const reservation = event.reservationStatus === "none" ? "予約不要" : accepting ? (reservationLabels[event.reservationStatus] || "") : "予約受付前";
+  const reservationButton = accepting && event.reservationStatus !== "none" && event.reservationUrl
     ? `<a class="button event-reserve" href="${escapeHtml(event.reservationUrl)}">予約</a>` : "";
-  return `<article class="event-card event-${kind}" data-event-type="${kind}" data-event-date="${escapeHtml(event.date)}">
+  return `<article class="event-card event-${kind}" data-event-type="${kind}" data-reservation-open="${accepting ? "true" : "false"}" data-event-date="${escapeHtml(event.date)}">
     <div class="event-date"><span class="month">${escapeHtml(parts.month)}</span><span class="day">${escapeHtml(parts.day)}</span><span class="weekday">${escapeHtml(parts.weekday)}</span></div>
     <div class="event-body">
       <h3 class="event-title">${escapeHtml(title)}</h3>

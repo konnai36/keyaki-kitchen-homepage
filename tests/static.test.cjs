@@ -14,6 +14,12 @@ test('static preview and production outputs',()=>{
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const expected=[data.nextEvent,...(data.upcomingEvents||[])].filter(e=>e.status==='scheduled'&&e.date>=today).map(e=>e.date).sort();
   assert.deepEqual([...html.matchAll(/data-event-date="([^"]+)"/g)].map(m=>m[1]),expected);
+  for(const event of [data.nextEvent,...(data.upcomingEvents||[])].filter(e=>expected.includes(e.date))){
+    const card=[...html.matchAll(/<article class="event-card[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(s=>s.includes('data-event-date="'+event.date+'"'));
+    assert.ok(card,event.date);
+    assert.equal(card.includes('class="button event-reserve"'),event.reservationOpen===true && event.reservationStatus!=='none' && !!event.reservationUrl,event.date);
+    if(event.reservationOpen!==true)assert.match(card,/予約受付前|予約不要/);
+  }
   assert.match(html,/プレビュー・確認用（未公開）/);
   assert.ok(!html.includes('href="/staff/"'));
   assert.ok(!html.includes('G-ZW6GPBE9HQ')&&!html.includes('/api/analytics/track'));
