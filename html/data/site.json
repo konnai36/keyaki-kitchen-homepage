@@ -204,12 +204,11 @@
       "date": "2027-01-23",
       "title": "朝ごはん",
       "time": "8:00〜10:00",
-      "menu": "メニュー未定",
+      "menu": "和定食（予定）",
       "capacity": null,
-      "reservationUrl": null,
-      "reservationMessage": "予約受付開始までお待ちください。",
-      "note": "メニューなどの詳細は、決まり次第お知らせします。",
-      "reservationOpen": false
+      "reservationUrl": "/reserve/",
+      "reservationMessage": "朝ごはんは予約制です。事前にご予約ください。",
+      "reservationOpen": true
     },
     {
       "type": "dinner",
@@ -219,10 +218,10 @@
       "time": "17:00〜20:00（予定）",
       "menu": "豚丼・汁物（副菜検討中）",
       "capacity": null,
-      "reservationUrl": null,
-      "reservationMessage": "予約受付開始までお待ちください。",
+      "reservationUrl": "/reserve/",
+      "reservationMessage": "確実にお食事いただくため、事前予約をおすすめします。",
       "note": "メニューの詳細などは決まり次第お知らせします。",
-      "reservationOpen": false
+      "reservationOpen": true
     }
   ]
 }
